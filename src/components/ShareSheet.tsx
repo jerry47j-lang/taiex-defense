@@ -28,7 +28,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({
 
   if (!open) return null;
 
-  const summaryText = `台股防線｜透視恐慌轉折區（${date}）
+  const summaryText = `台股轉折王｜透視恐慌轉折區（${date}）
 加權指數 ${price.toLocaleString()} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)
 目前狀態：${shortTag}（6 項恐慌指標符合 ${metCount} 項）`;
 

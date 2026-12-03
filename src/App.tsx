@@ -138,7 +138,7 @@ export function App() {
               </div>
               <div className="flex items-center gap-1.5 min-w-0">
                 <span className="text-[15px] font-bold tracking-tight text-[#18181B] dark:text-white whitespace-nowrap">
-                  台股防線
+                  台股轉折王
                 </span>
                 <span className="text-[#D4D4D8] dark:text-white/20 text-xs">｜</span>
                 <span className="text-[11px] font-medium text-[#71717A] dark:text-[#A1A1AA] truncate">

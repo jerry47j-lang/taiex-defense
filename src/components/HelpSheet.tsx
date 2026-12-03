@@ -84,7 +84,7 @@ const GUIDE_STEPS: {
         新聞每天喊崩盤或創高，憑感覺進出最容易買高賣低。
         <br />
         <br />
-        <strong className="text-[#18181B] dark:text-white">台股防線</strong>
+        <strong className="text-[#18181B] dark:text-white">台股轉折王</strong>
         每天用客觀數據幫你判斷區間，直接告訴你：今天該等、該分批買、還是先別追高。
       </p>
     ),

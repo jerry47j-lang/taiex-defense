@@ -39,7 +39,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({ plan, onSavePlan }) => {
       const perm = await Notification.requestPermission();
       setNotifStatus(perm);
       if (perm === 'granted') {
-        new Notification('台股防線｜透視恐慌轉折區', {
+        new Notification('台股轉折王｜透視恐慌轉折區', {
           body: `加權指數 ${LIVE_DATA.latest.close.toLocaleString()}｜今日短線反彈偏多，先別追高（6 項恐慌指標符合 1 項）。`,
         });
         setTestSentMsg('已發送真實系統通知！未來正式上線搭配 Web Push，關掉網頁也能在鎖定畫面收到。');
