@@ -1,0 +1,37 @@
+name: Sync Taiwan Market Data
+
+on:
+  schedule:
+    # Run Mon-Fri at 21:35 Taipei time (13:35 UTC) after TWSE margin data settles
+    - cron: '35 13 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch latest TWSE / TAIFEX / Yahoo Finance snapshot
+        run: node scripts/sync-market-data.mjs
+
+      - name: Commit updated snapshot if changed
+        run: |
+          if [ -n "$(git status --porcelain src/data/liveSnapshot.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/liveSnapshot.json
+            git commit -m "chore(data): sync daily Taiwan market snapshot"
+            git push
+          else
+            echo "No snapshot changes."
+          fi

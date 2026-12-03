@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f7f6f3;
+    color: #18181b;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Elevated 4-step Dark Mode Canvas (Never flat muddy void) */
+  .dark body {
+    background-color: #0c0d10;
+    color: #f4f4f6;
+  }
+}
+
+.font-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Crisp Editorial Card with Clear Dark Mode Elevation */
+.minimal-card {
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.07);
+  box-shadow: 0 2px 14px -6px rgba(24, 24, 27, 0.05);
+}
+
+.dark .minimal-card {
+  background: #16181d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 28px -10px rgba(0, 0, 0, 0.55);
+}
+
+/* Crystal-Clear Apple iOS 26 Liquid Glass Floating Dock */
+.liquid-dock-shell {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 16px 36px -12px rgba(24, 24, 27, 0.14),
+    0 2px 6px rgba(24, 24, 27, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.dark .liquid-dock-shell {
+  background: rgba(28, 31, 38, 0.76);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 20px 44px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+/* Pure Luminous Crystal Water Droplet */
+.liquid-lens {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.72) 60%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  backdrop-filter: url(#liquid-glass-crystal) saturate(160%);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 1);
+  box-shadow:
+    0 4px 14px -3px rgba(24, 24, 27, 0.11),
+    0 1px 2px rgba(24, 24, 27, 0.05),
+    inset 0 2px 2px rgba(255, 255, 255, 1),
+    inset 0 -1px 2px rgba(24, 24, 27, 0.04);
+}
+
+.liquid-lens-active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.78) 100%
+  );
+  backdrop-filter: url(#liquid-glass-crystal) saturate(190%);
+  -webkit-backdrop-filter: blur(4px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 1);
+  box-shadow:
+    0 10px 24px -6px rgba(24, 24, 27, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 1);
+}
+
+.dark .liquid-lens {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.12) 55%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  backdrop-filter: url(#liquid-glass-crystal) saturate(190%);
+  -webkit-backdrop-filter: blur(10px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 8px 20px -6px rgba(0, 0, 0, 0.55),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6);
+}
+
+.dark .liquid-lens-active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  backdrop-filter: url(#liquid-glass-crystal) saturate(210%);
+  -webkit-backdrop-filter: blur(5px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 12px 26px -6px rgba(0, 0, 0, 0.7),
+    inset 0 2px 2px rgba(255, 255, 255, 0.75);
+}
+
+/* Crisp Slider */
+input[type='range'].mono-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type='range'].mono-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #18181b;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+.dark input[type='range'].mono-slider::-webkit-slider-thumb {
+  background: #ffffff;
+  border-color: #16181d;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
