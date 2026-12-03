@@ -110,11 +110,11 @@ export const PlanTab: React.FC<PlanTabProps> = ({ plan, onSavePlan }) => {
               </p>
             </div>
 
-            <div className="rounded-2xl bg-[#F5F5F7] dark:bg-[#1C1C1E] border-l-2 border-[#111111] dark:border-white px-4 py-3 space-y-1">
-              <div className="text-[10.5px] text-[#6E6E73] dark:text-[#8E8E93] font-semibold">
+            <div className="rounded-2xl bg-[#FAF9F5] dark:bg-[#1E2129] border border-black/[0.07] dark:border-white/[0.1] px-4 py-3.5 space-y-1.5 shadow-[5px_7px_16px_-4px_rgba(24,24,27,0.14)] dark:shadow-[5px_8px_20px_-4px_rgba(0,0,0,0.72)]">
+              <div className="text-[11px] text-[#71717A] dark:text-[#A1A1AA] font-semibold">
                 給大跌那天的自己
               </div>
-              <p className="text-[13px] text-[#111111] dark:text-white/90 leading-relaxed">
+              <p className="text-[13px] text-[#18181B] dark:text-white/90 leading-relaxed">
                 「{plan.note}」
               </p>
             </div>

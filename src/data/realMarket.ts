@@ -105,7 +105,8 @@ export const OVERHEAT_THRESHOLDS = {
 
 export function evaluateConditions(
   snap: IndicatorSnapshot,
-  reboundFromTroughPct = 0
+  reboundFromTroughPct = 0,
+  troughLabel = '近期'
 ): {
   panicItems: ConditionEval[];
   overheatItems: ConditionEval[];
@@ -187,7 +188,7 @@ export function evaluateConditions(
         snap.marginMaintenance <= THRESHOLDS.marginMaintenance
           ? '符合'
           : `差 ${(snap.marginMaintenance - THRESHOLDS.marginMaintenance).toFixed(1)}%`,
-      formula: '全市場擔保品市值 ÷ 融資總額（追繳線 130%）',
+      formula: '依季線成本結構推估（官方精確數值可對照證交所臺股儀表板）',
       note: '逼近 137% 以下會引發集體補繳與券商強制斷頭，歷史低點常在此出現。',
     },
     {
@@ -309,7 +310,7 @@ export function evaluateConditions(
     phase = 'rebound_caution';
     shortTag = '反彈偏多・別追高';
     plainTitle = '今日短線反彈偏多，先別追高';
-    plainSubtitle = `從 11/23 低點已經反彈 +${reboundFromTroughPct.toFixed(1)}%。過去 6 次反彈到 +12%～+20% 時，有 5 次會先震盪回檔 5%～8%，等拉回再考慮。`;
+    plainSubtitle = `從 ${troughLabel} 低點已經反彈 +${reboundFromTroughPct.toFixed(1)}%。過去 6 次反彈到 +12%～+20% 時，有 5 次會先震盪回檔 5%～8%，等拉回再考慮。`;
   } else if (snap.ma60Bias < -1) {
     phase = 'below_ma60';
     shortTag = '季線下整理';

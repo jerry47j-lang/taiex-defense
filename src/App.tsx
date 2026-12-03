@@ -140,8 +140,8 @@ export function App() {
                 <span className="text-[15px] font-bold tracking-tight text-[#18181B] dark:text-white whitespace-nowrap">
                   台股轉折王
                 </span>
-                <span className="text-[#D4D4D8] dark:text-white/20 text-xs">｜</span>
-                <span className="text-[11px] font-medium text-[#71717A] dark:text-[#A1A1AA] truncate">
+                <span className="hidden min-[400px]:inline text-[#D4D4D8] dark:text-white/20 text-xs">｜</span>
+                <span className="hidden min-[400px]:inline text-[11px] font-medium text-[#71717A] dark:text-[#A1A1AA] truncate">
                   透視恐慌轉折區
                 </span>
               </div>
