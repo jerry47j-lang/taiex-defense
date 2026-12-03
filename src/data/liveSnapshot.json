@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-03T17:12:26.837Z",
+  "syncedAt": "2026-12-03T17:13:24.458Z",
   "dataSources": {
     "taiex": "Yahoo Finance ^TWII / TWSE (2026-12-02)",
     "institutional": "TWSE BFI82U (2026-12-02, 20d exact sum)",
@@ -1424,8 +1424,8 @@
       "symbol": "EWT",
       "name": "iShares 台灣 (美股)",
       "category": "海外連動",
-      "price": 93.48,
-      "changePct": 2.48,
+      "price": 93.49,
+      "changePct": 2.49,
       "avgRebound60d": 16.4,
       "avgRebound120d": 25.2,
       "yearPercentile": 49
