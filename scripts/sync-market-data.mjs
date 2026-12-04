@@ -83,6 +83,63 @@ async function fetchJson(url, retries = 3) {
   throw lastErr;
 }
 
+function parseSimpleCsv(text) {
+  const lines = String(text || '')
+    .replace(/^\uFEFF/, '')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  if (lines.length < 2) return [];
+  const splitRow = (line) => {
+    const out = [];
+    let cur = '';
+    let inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') inQ = !inQ;
+      else if (ch === ',' && !inQ) {
+        out.push(cur.trim());
+        cur = '';
+      } else cur += ch;
+    }
+    out.push(cur.trim());
+    return out;
+  };
+  const headers = splitRow(lines[0]);
+  return lines.slice(1).map((line) => {
+    const cols = splitRow(line);
+    const obj = {};
+    headers.forEach((h, idx) => {
+      obj[h] = cols[idx] ?? '';
+    });
+    return obj;
+  });
+}
+
+// TAIFEX OpenAPI returns JSON on some edges and CSV on overseas edges (e.g. GitHub Actions US runners)
+async function fetchTaifexTable(url, retries = 3) {
+  let lastErr;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: { ...HEADERS, Accept: 'application/json' },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+      const text = (await res.text()).replace(/^\uFEFF/, '').trim();
+      if (text.startsWith('[') || text.startsWith('{')) {
+        return JSON.parse(text);
+      }
+      return parseSimpleCsv(text);
+    } catch (err) {
+      lastErr = err;
+      if (attempt < retries) await sleep(500 * attempt);
+    }
+  }
+  console.warn(`TAIFEX fetch warning (${url}):`, lastErr?.message);
+  return [];
+}
+
 function calcWilderRSI(closes, period = 14) {
   if (closes.length <= period) return 50;
   let gains = 0;
@@ -316,8 +373,8 @@ async function main() {
     fetchYahooSeries('^TWII', '1y', '1d', 'Asia/Taipei'),
     fetchYahooSeries('^TWII', '2y', '1wk', 'Asia/Taipei'),
     fetchYahooSeries('^VIX', '6mo', '1d', 'America/New_York'),
-    fetchJson('https://openapi.taifex.com.tw/v1/PutCallRatio'),
-    fetchJson(
+    fetchTaifexTable('https://openapi.taifex.com.tw/v1/PutCallRatio'),
+    fetchTaifexTable(
       'https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate'
     ),
     fetchYahooSeries('0050.TW', '1y', '1d', 'Asia/Taipei'),
@@ -458,27 +515,71 @@ async function main() {
     (((latestMargin.todayBn - pastMargin.todayBn) / pastMargin.todayBn) * 100).toFixed(1)
   );
 
-  // 4. TAIFEX Put/Call Ratio & Foreign Futures OI — EXPLICIT NUMERIC DATE DESCENDING SORT!
+  // Read existing snapshot early for fallback & anti-regression comparison
+  const outPath = path.resolve('src/data/liveSnapshot.json');
+  let existingSnapshot = null;
+  try {
+    existingSnapshot = JSON.parse(await fs.readFile(outPath, 'utf8'));
+  } catch {
+    existingSnapshot = null;
+  }
+
+  // 4. TAIFEX Put/Call Ratio & Foreign Futures OI — supports BOTH JSON & CSV + numeric Date descending sort!
+  const getRowDateNum = (r) => {
+    const raw = r?.Date || r?.['日期'] || '';
+    const digits = String(raw).replace(/\D/g, '');
+    return Number(digits) || 0;
+  };
+  const getRowDateIso = (r) => {
+    const raw = r?.Date || r?.['日期'] || '';
+    if (String(raw).includes('/')) {
+      const parts = String(raw).split('/');
+      if (parts.length === 3) {
+        const y = Number(parts[0]) < 1900 ? Number(parts[0]) + 1911 : Number(parts[0]);
+        return `${y}-${parts[1].padStart(2, '0')}-${parts[2].padStart(2, '0')}`;
+      }
+    }
+    return compactToIso(raw);
+  };
+
   const sortedPcr = Array.isArray(taifexPcr)
-    ? [...taifexPcr]
-        .filter((r) => r?.Date)
-        .sort((a, b) => Number(String(b.Date).replace(/\D/g, '')) - Number(String(a.Date).replace(/\D/g, '')))
+    ? [...taifexPcr].filter((r) => getRowDateNum(r) > 0).sort((a, b) => getRowDateNum(b) - getRowDateNum(a))
     : [];
   const latestPcr = sortedPcr[0] || null;
-  const putCallRatio = latestPcr
-    ? Number(parseNum(latestPcr['PutCallOIRatio%'] || latestPcr['PutCallVolumeRatio%']).toFixed(1))
+  let putCallRatio = latestPcr
+    ? Number(
+        parseNum(
+          latestPcr['PutCallOIRatio%'] ||
+            latestPcr['買賣權未平倉量比率%'] ||
+            latestPcr['PutCallVolumeRatio%'] ||
+            latestPcr['買賣權成交量比率%']
+        ).toFixed(1)
+      )
     : 0;
-  const futuresPcrDateIso = compactToIso(latestPcr?.Date) || latestInstDate;
+  let futuresPcrDateIso = (latestPcr && getRowDateIso(latestPcr)) || existingSnapshot?.session?.futuresDate || latestInstDate;
+  if (!(putCallRatio > 20 && putCallRatio < 300) && existingSnapshot?.latest?.chips?.putCallRatio) {
+    putCallRatio = existingSnapshot.latest.chips.putCallRatio;
+  }
 
-  let foreignFuturesOI = 0;
+  let foreignFuturesOI = existingSnapshot?.latest?.chips?.foreignFuturesOI ?? 0;
   let futuresOiDateIso = futuresPcrDateIso;
-  if (Array.isArray(taifexFut)) {
+  if (Array.isArray(taifexFut) && taifexFut.length > 0) {
     const txForeignRows = taifexFut
-      .filter((r) => String(r.ContractCode).includes('臺股期貨') && String(r.Item).includes('外資'))
-      .sort((a, b) => Number(String(b.Date).replace(/\D/g, '')) - Number(String(a.Date).replace(/\D/g, '')));
+      .filter((r) => {
+        const contract = String(r.ContractCode || r['商品名稱'] || '');
+        const item = String(r.Item || r['身份別'] || '');
+        return contract.includes('臺股期貨') && item.includes('外資');
+      })
+      .sort((a, b) => getRowDateNum(b) - getRowDateNum(a));
     if (txForeignRows[0]) {
-      foreignFuturesOI = parseNum(txForeignRows[0]['OpenInterest(Net)']);
-      futuresOiDateIso = compactToIso(txForeignRows[0].Date) || futuresPcrDateIso;
+      const oiVal =
+        txForeignRows[0]['OpenInterest(Net)'] ??
+        txForeignRows[0]['多空未平倉口數淨額'] ??
+        txForeignRows[0]['多空淨額未平倉口數'];
+      if (oiVal !== undefined && oiVal !== '') {
+        foreignFuturesOI = parseNum(oiVal);
+        futuresOiDateIso = getRowDateIso(txForeignRows[0]) || futuresPcrDateIso;
+      }
     }
   }
 
@@ -544,19 +645,12 @@ async function main() {
   }
 
   // === ANTI-REGRESSION GUARD ===
-  const outPath = path.resolve('src/data/liveSnapshot.json');
   const forceWrite = process.argv.includes('--force');
-  try {
-    const existingRaw = await fs.readFile(outPath, 'utf8');
-    const existing = JSON.parse(existingRaw);
-    const prevDate = existing?.latest?.date;
-    if (!forceWrite && prevDate && latestBar.date < prevDate) {
-      throw new Error(
-        `Date regression blocked! Fetched ${latestBar.date} is older than existing ${prevDate}. Keeping existing snapshot.`
-      );
-    }
-  } catch (err) {
-    if (err.code !== 'ENOENT') throw err;
+  const prevDate = existingSnapshot?.latest?.date;
+  if (!forceWrite && prevDate && latestBar.date < prevDate) {
+    throw new Error(
+      `Date regression blocked! Fetched ${latestBar.date} is older than existing ${prevDate}. Keeping existing snapshot.`
+    );
   }
 
   // === STRICT PRE-WRITE SANITY VALIDATION ===
