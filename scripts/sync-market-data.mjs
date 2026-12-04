@@ -1,14 +1,17 @@
 /**
- * Hardened Daily Taiwan Market Data Pipeline (TWSE + TAIFEX + Yahoo Finance)
+ * Hardened Taiwan Market Data Pipeline (TWSE Official + TAIFEX Official + Yahoo Finance)
  * Run: npm run sync
  *
  * Reliability & Accuracy Guarantees:
- * 1. Automatic retry with backoff on transient network failures.
- * 2. Real 20-trading-day TWSE BFI82U + FMTQIK aggregation for exact foreign 20d ratio.
- * 3. Real 20-trading-day TWSE MI_MARGN comparison for exact margin 20d change %.
- * 4. Holiday-safe date walkback so Taiwanese holidays never produce 0/NaN values.
- * 5. Strict pre-write sanity validation — aborts without overwriting liveSnapshot.json
- *    if any core metric is missing, zero, NaN, or out of sane range.
+ * 1. Explicit Asia/Taipei & America/New_York date formatting (zero UTC drift on GitHub Actions).
+ * 2. Official TWSE MI_5MINS_HIST daily OHLC merged as authoritative source for all closed trading days
+ *    (so Yahoo Finance midnight lag can NEVER drop yesterday's closing bar).
+ * 3. Official TWSE MIS live quote merged during Taiwan intraday trading hours with explicit session tagging.
+ * 4. Real 20-trading-day TWSE BFI82U + FMTQIK aggregation for exact foreign 20d ratio.
+ * 5. Real 20-trading-day TWSE MI_MARGN comparison for exact margin 20d change %.
+ * 6. Explicit numeric Date-descending sort for TAIFEX PutCallRatio & Futures OI (never grabs stale rows).
+ * 7. Anti-regression guard: refuses to overwrite liveSnapshot.json with an older trading date.
+ * 8. Strict pre-write sanity validation on all core indicators.
  */
 
 import fs from 'node:fs/promises';
@@ -20,6 +23,50 @@ const HEADERS = {
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function formatDateInTz(date, timeZone = 'Asia/Taipei') {
+  // en-CA outputs YYYY-MM-DD
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date);
+}
+
+function formatDateTimeTaipei(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Taipei',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(date);
+  const get = (t) => parts.find((p) => p.type === t)?.value || '00';
+  return {
+    date: `${get('year')}-${get('month')}-${get('day')}`,
+    time: `${get('hour')}:${get('minute')}`,
+    full: `${get('year')}-${get('month')}-${get('day')} ${get('hour')}:${get('minute')}`,
+    hour: Number(get('hour')),
+    minute: Number(get('minute')),
+  };
+}
+
+function rocToIso(rocStr) {
+  const parts = String(rocStr || '').trim().split('/');
+  if (parts.length !== 3) return null;
+  const y = Number(parts[0]) + 1911;
+  if (!Number.isFinite(y) || y < 1990) return null;
+  return `${y}-${parts[1].padStart(2, '0')}-${parts[2].padStart(2, '0')}`;
+}
+
+function compactToIso(ymd) {
+  const clean = String(ymd || '').replace(/\D/g, '');
+  if (clean.length !== 8) return null;
+  return `${clean.slice(0, 4)}-${clean.slice(4, 6)}-${clean.slice(6, 8)}`;
+}
 
 async function fetchJson(url, retries = 3) {
   let lastErr;
@@ -63,22 +110,20 @@ function parseNum(str) {
   return Number(String(str).replace(/,/g, '').trim()) || 0;
 }
 
-async function fetchYahooSeries(symbol, range = '1y', interval = '1d') {
+async function fetchYahooSeries(symbol, range = '1y', interval = '1d', timeZone = 'Asia/Taipei') {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}`;
   const data = await fetchJson(url);
   const result = data?.chart?.result?.[0];
   if (!result) throw new Error(`Empty Yahoo response for ${symbol}`);
   const timestamps = result.timestamp || [];
   const q = result.indicators.quote[0];
-  const rows = [];
+  const byDate = new Map();
   for (let i = 0; i < timestamps.length; i++) {
     if (q.close[i] == null) continue;
-    const d = new Date(timestamps[i] * 1000);
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    const dd = String(d.getDate()).padStart(2, '0');
-    rows.push({
-      date: `${yyyy}-${mm}-${dd}`,
+    const iso = formatDateInTz(new Date(timestamps[i] * 1000), timeZone);
+    const [, mm, dd] = iso.split('-');
+    byDate.set(iso, {
+      date: iso,
       label: `${mm}/${dd}`,
       open: Number((q.open[i] ?? q.close[i]).toFixed(2)),
       high: Number((q.high[i] ?? q.close[i]).toFixed(2)),
@@ -87,7 +132,88 @@ async function fetchYahooSeries(symbol, range = '1y', interval = '1d') {
       volume: q.volume?.[i] ?? 0,
     });
   }
+  const rows = Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
   return { meta: result.meta, rows };
+}
+
+function getRecentMonthsYmd(isoDate, count = 2) {
+  const [y, m] = isoDate.split('-').map(Number);
+  const list = [];
+  for (let i = 0; i < count; i++) {
+    const dt = new Date(Date.UTC(y, m - 1 - i, 1));
+    const yy = dt.getUTCFullYear();
+    const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+    list.push(`${yy}${mm}01`);
+  }
+  return list;
+}
+
+// Authoritative TWSE official daily OHLC (MI_5MINS_HIST) for recent 2 calendar months
+async function fetchTwseOfficialOhlc(referenceIsoDate) {
+  const map = new Map();
+  const months = getRecentMonthsYmd(referenceIsoDate, 2);
+  for (const ym of months) {
+    try {
+      const res = await fetchJson(
+        `https://www.twse.com.tw/indicesReport/MI_5MINS_HIST?response=json&date=${ym}`
+      );
+      if (res?.stat === 'OK' && Array.isArray(res.data)) {
+        for (const row of res.data) {
+          const iso = rocToIso(row[0]);
+          const open = parseNum(row[1]);
+          const high = parseNum(row[2]);
+          const low = parseNum(row[3]);
+          const close = parseNum(row[4]);
+          if (iso && close > 1000) {
+            const [, mm, dd] = iso.split('-');
+            map.set(iso, {
+              date: iso,
+              label: `${mm}/${dd}`,
+              open: Number(open.toFixed(2)),
+              high: Number(high.toFixed(2)),
+              low: Number(low.toFixed(2)),
+              close: Number(close.toFixed(2)),
+            });
+          }
+        }
+      }
+    } catch {
+      // ignore single month transient error
+    }
+    await sleep(160);
+  }
+  return map;
+}
+
+// Official TWSE MIS live intraday quote for TAIEX (t00)
+async function fetchTwseMisLive() {
+  try {
+    const res = await fetchJson(
+      'https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw&json=1&delay=0'
+    );
+    const item = res?.msgArray?.[0];
+    if (!item) return null;
+    const iso = compactToIso(item.d);
+    const close = parseNum(item.z);
+    if (!iso || close <= 1000) return null;
+    const open = parseNum(item.o) || close;
+    const high = parseNum(item.h) || Math.max(open, close);
+    const low = parseNum(item.l) || Math.min(open, close);
+    const timeStr = String(item.t || '').slice(0, 5); // HH:MM
+    const [, mm, dd] = iso.split('-');
+    return {
+      date: iso,
+      label: `${mm}/${dd}`,
+      time: timeStr,
+      open: Number(open.toFixed(2)),
+      high: Number(high.toFixed(2)),
+      low: Number(low.toFixed(2)),
+      close: Number(close.toFixed(2)),
+      prevClose: parseNum(item.y) || null,
+    };
+  } catch {
+    return null;
+  }
 }
 
 function parseBfi82u(bfi) {
@@ -124,27 +250,18 @@ function parseMarginBalance(mi) {
 }
 
 // Fetch TWSE daily turnover map (YYYY-MM-DD -> turnoverBn) for last 2 calendar months
-async function fetchTwseTurnoverMap(latestDateStr) {
+async function fetchTwseTurnoverMap(referenceIsoDate) {
   const map = new Map();
-  const [y, m] = latestDateStr.split('-').map(Number);
-  const months = [
-    `${y}${String(m).padStart(2, '0')}01`,
-    m === 1
-      ? `${y - 1}1201`
-      : `${y}${String(m - 1).padStart(2, '0')}01`,
-  ];
+  const months = getRecentMonthsYmd(referenceIsoDate, 2);
   for (const ym of months) {
     try {
       const res = await fetchJson(
         `https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=${ym}&response=json`
       );
       for (const row of res?.data || []) {
-        // ROC date e.g. "115/12/03"
-        const parts = String(row[0]).split('/');
-        if (parts.length !== 3) continue;
-        const iso = `${Number(parts[0]) + 1911}-${parts[1].padStart(2, '0')}-${parts[2].padStart(2, '0')}`;
+        const iso = rocToIso(row[0]);
         const valBn = parseNum(row[2]) / 1e8;
-        if (valBn > 0) map.set(iso, valBn);
+        if (iso && valBn > 0) map.set(iso, valBn);
       }
     } catch {
       // ignore single month error
@@ -155,8 +272,7 @@ async function fetchTwseTurnoverMap(latestDateStr) {
 }
 
 async function fetchValidMarginNear(datesAsc, targetIdx) {
-  // Walk backward up to 4 trading days to skip holidays / unsettled dates
-  for (let offset = 0; offset <= 4; offset++) {
+  for (let offset = 0; offset <= 5; offset++) {
     const idx = Math.max(0, targetIdx - offset);
     const ymd = datesAsc[idx].replace(/-/g, '');
     try {
@@ -165,7 +281,7 @@ async function fetchValidMarginNear(datesAsc, targetIdx) {
       );
       const parsed = parseMarginBalance(res);
       if (parsed && parsed.todayBn > 500) {
-        return { date: datesAsc[idx], ...parsed };
+        return { date: datesAsc[idx], idx, ...parsed };
       }
     } catch {
       // try previous day
@@ -176,7 +292,8 @@ async function fetchValidMarginNear(datesAsc, targetIdx) {
 }
 
 async function main() {
-  console.log('Syncing real live Taiwan market data...');
+  const nowTaipei = formatDateTimeTaipei();
+  console.log(`Syncing real live Taiwan market data at ${nowTaipei.full} Asia/Taipei...`);
 
   const [
     twiiDaily,
@@ -193,28 +310,70 @@ async function main() {
     tsmAdr,
     ewtEtf,
     usdTwd,
+    twseOhlcMap,
+    twseMisLive,
   ] = await Promise.all([
-    fetchYahooSeries('^TWII', '1y', '1d'),
-    fetchYahooSeries('^TWII', '2y', '1wk'),
-    fetchYahooSeries('^VIX', '6mo', '1d'),
+    fetchYahooSeries('^TWII', '1y', '1d', 'Asia/Taipei'),
+    fetchYahooSeries('^TWII', '2y', '1wk', 'Asia/Taipei'),
+    fetchYahooSeries('^VIX', '6mo', '1d', 'America/New_York'),
     fetchJson('https://openapi.taifex.com.tw/v1/PutCallRatio'),
     fetchJson(
       'https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate'
     ),
-    fetchYahooSeries('0050.TW', '1y', '1d'),
-    fetchYahooSeries('006208.TW', '1y', '1d'),
-    fetchYahooSeries('00631L.TW', '1y', '1d'),
-    fetchYahooSeries('00675L.TW', '1y', '1d'),
-    fetchYahooSeries('00632R.TW', '1y', '1d'),
-    fetchYahooSeries('2330.TW', '1y', '1d'),
-    fetchYahooSeries('TSM', '1mo', '1d'),
-    fetchYahooSeries('EWT', '1y', '1d'),
-    fetchYahooSeries('TWD=X', '1mo', '1d'),
+    fetchYahooSeries('0050.TW', '1y', '1d', 'Asia/Taipei'),
+    fetchYahooSeries('006208.TW', '1y', '1d', 'Asia/Taipei'),
+    fetchYahooSeries('00631L.TW', '1y', '1d', 'Asia/Taipei'),
+    fetchYahooSeries('00675L.TW', '1y', '1d', 'Asia/Taipei'),
+    fetchYahooSeries('00632R.TW', '1y', '1d', 'Asia/Taipei'),
+    fetchYahooSeries('2330.TW', '1y', '1d', 'Asia/Taipei'),
+    fetchYahooSeries('TSM', '1mo', '1d', 'America/New_York'),
+    fetchYahooSeries('EWT', '1y', '1d', 'America/New_York'),
+    fetchYahooSeries('TWD=X', '1mo', '1d', 'Asia/Taipei'),
+    fetchTwseOfficialOhlc(nowTaipei.date),
+    fetchTwseMisLive(),
   ]);
 
-  const allRows = twiiDaily.rows;
+  // 1. Merge Yahoo 1Y history + Authoritative TWSE Official Daily OHLC + TWSE MIS Intraday
+  const mergedByDate = new Map();
+  for (const row of twiiDaily.rows) {
+    mergedByDate.set(row.date, { ...row });
+  }
+  // Authoritative TWSE official closed bars override / backfill any Yahoo lag!
+  for (const [iso, official] of twseOhlcMap.entries()) {
+    const existing = mergedByDate.get(iso);
+    mergedByDate.set(iso, {
+      ...official,
+      volume: existing?.volume ?? 0,
+    });
+  }
+
+  // Track whether latest bar is official closed or live intraday
+  const officialLatestDate = Array.from(twseOhlcMap.keys()).sort().pop() || null;
+  let isIntradayBar = false;
+  let intradayTimeStr = nowTaipei.time;
+
+  if (twseMisLive && twseMisLive.date) {
+    const hasOfficialCloseForMisDate = twseOhlcMap.has(twseMisLive.date);
+    if (!hasOfficialCloseForMisDate) {
+      // Live intraday bar (or right after 13:30 before MI_5MINS_HIST publishes)
+      const existing = mergedByDate.get(twseMisLive.date);
+      mergedByDate.set(twseMisLive.date, {
+        date: twseMisLive.date,
+        label: twseMisLive.label,
+        open: twseMisLive.open,
+        high: twseMisLive.high,
+        low: twseMisLive.low,
+        close: twseMisLive.close,
+        volume: existing?.volume ?? 0,
+      });
+      isIntradayBar = twseMisLive.time < '13:30';
+      if (twseMisLive.time) intradayTimeStr = twseMisLive.time;
+    }
+  }
+
+  const allRows = Array.from(mergedByDate.values()).sort((a, b) => a.date.localeCompare(b.date));
   const vixMap = new Map(vixDaily.rows.map((r) => [r.date, r.close]));
-  let lastVix = vixDaily.rows[vixDaily.rows.length - 1]?.close ?? 18;
+  let lastVix = vixDaily.rows[0]?.close ?? 18;
 
   const enrichedAll = allRows.map((row, idx) => {
     const start = Math.max(0, idx - 59);
@@ -231,23 +390,32 @@ async function main() {
   const prevBar = recentBars[recentBars.length - 2] ?? latestBar;
   const datesAsc = recentBars.map((b) => b.date);
 
-  const weeklyRsi = calcWilderRSI(
-    twiiWeekly.rows.map((r) => r.close),
-    14
-  );
-  const latestVix = Number((vixDaily.rows[vixDaily.rows.length - 1]?.close ?? 18).toFixed(1));
+  // If latest bar came from Yahoo intraday (not yet in official TWSE table), detect intraday accurately
+  if (!twseOhlcMap.has(latestBar.date) && (!twseMisLive || twseMisLive.date !== latestBar.date)) {
+    isIntradayBar = latestBar.date === nowTaipei.date && nowTaipei.time < '13:30';
+  }
 
-  // Real 20-trading-day TWSE turnover + institutional BFI82U aggregation
+  // Keep weekly RSI synced with latestBar.close so intraday/official closes reflect accurately
+  const weeklyCloses = twiiWeekly.rows.map((r) => r.close);
+  if (weeklyCloses.length > 0) {
+    weeklyCloses[weeklyCloses.length - 1] = latestBar.close;
+  }
+  const weeklyRsi = calcWilderRSI(weeklyCloses, 14);
+  const latestVix = Number((vixDaily.rows[vixDaily.rows.length - 1]?.close ?? 18).toFixed(1));
+  const latestVixDate = vixDaily.rows[vixDaily.rows.length - 1]?.date || latestBar.date;
+
+  // 2. Real 20-trading-day TWSE turnover + institutional BFI82U aggregation
+  // Query up to 22 recent trading days so if today is intraday (no BFI82U yet), we still get 20 full settled days!
   const turnoverMap = await fetchTwseTurnoverMap(latestBar.date);
-  const last20Dates = datesAsc.slice(-20);
+  const candidateDates = datesAsc.slice(-23);
   let sumForeign20Bn = 0;
   let sumTurnover20Bn = 0;
   let latestChips = null;
-  let latestInstDate = latestBar.date;
+  let latestInstDate = null;
   let validBfiDays = 0;
 
-  for (let i = last20Dates.length - 1; i >= 0; i--) {
-    const dStr = last20Dates[i];
+  for (let i = candidateDates.length - 1; i >= 0 && validBfiDays < 20; i--) {
+    const dStr = candidateDates[i];
     const ymd = dStr.replace(/-/g, '');
     try {
       const bfi = await fetchJson(
@@ -269,16 +437,18 @@ async function main() {
     await sleep(160);
   }
 
-  if (!latestChips || validBfiDays < 10) {
+  if (!latestChips || !latestInstDate || validBfiDays < 10) {
     throw new Error(`Insufficient TWSE BFI82U days fetched: ${validBfiDays}`);
   }
 
   const foreign20dRatio = Number(((sumForeign20Bn / Math.max(1, sumTurnover20Bn)) * 100).toFixed(1));
   const latestTurnoverBn = Math.round(turnoverMap.get(latestInstDate) ?? sumTurnover20Bn / validBfiDays);
 
-  // Real latest & 20-trading-days-ago TWSE Margin Balance
+  // 3. Real latest & 20-trading-days-ago TWSE Margin Balance (aligned to latestMargin.idx - 20!)
   const latestMargin = await fetchValidMarginNear(datesAsc, datesAsc.length - 1);
-  const pastMargin = await fetchValidMarginNear(datesAsc, Math.max(0, datesAsc.length - 21));
+  const pastMargin = latestMargin
+    ? await fetchValidMarginNear(datesAsc, Math.max(0, latestMargin.idx - 20))
+    : null;
   if (!latestMargin || !pastMargin) {
     throw new Error('Failed to fetch valid TWSE MI_MARGN margin balances');
   }
@@ -288,22 +458,31 @@ async function main() {
     (((latestMargin.todayBn - pastMargin.todayBn) / pastMargin.todayBn) * 100).toFixed(1)
   );
 
-  // TAIFEX Put/Call Ratio & Foreign Futures OI
-  const latestPcr =
-    Array.isArray(taifexPcr) && taifexPcr.length > 0 ? taifexPcr[taifexPcr.length - 1] : null;
+  // 4. TAIFEX Put/Call Ratio & Foreign Futures OI — EXPLICIT NUMERIC DATE DESCENDING SORT!
+  const sortedPcr = Array.isArray(taifexPcr)
+    ? [...taifexPcr]
+        .filter((r) => r?.Date)
+        .sort((a, b) => Number(String(b.Date).replace(/\D/g, '')) - Number(String(a.Date).replace(/\D/g, '')))
+    : [];
+  const latestPcr = sortedPcr[0] || null;
   const putCallRatio = latestPcr
     ? Number(parseNum(latestPcr['PutCallOIRatio%'] || latestPcr['PutCallVolumeRatio%']).toFixed(1))
     : 0;
+  const futuresPcrDateIso = compactToIso(latestPcr?.Date) || latestInstDate;
 
   let foreignFuturesOI = 0;
+  let futuresOiDateIso = futuresPcrDateIso;
   if (Array.isArray(taifexFut)) {
-    const txForeign = taifexFut.find(
-      (r) => String(r.ContractCode).includes('臺股期貨') && String(r.Item).includes('外資')
-    );
-    if (txForeign) foreignFuturesOI = parseNum(txForeign['OpenInterest(Net)']);
+    const txForeignRows = taifexFut
+      .filter((r) => String(r.ContractCode).includes('臺股期貨') && String(r.Item).includes('外資'))
+      .sort((a, b) => Number(String(b.Date).replace(/\D/g, '')) - Number(String(a.Date).replace(/\D/g, '')));
+    if (txForeignRows[0]) {
+      foreignFuturesOI = parseNum(txForeignRows[0]['OpenInterest(Net)']);
+      futuresOiDateIso = compactToIso(txForeignRows[0].Date) || futuresPcrDateIso;
+    }
   }
 
-  // TSMC ADR Premium
+  // 5. TSMC ADR Premium
   const tsmcClose = tsmcTw.rows[tsmcTw.rows.length - 1]?.close ?? 0;
   const tsmClose = tsmAdr.rows[tsmAdr.rows.length - 1]?.close ?? 0;
   const fxClose = usdTwd.rows[usdTwd.rows.length - 1]?.close ?? 0;
@@ -346,6 +525,40 @@ async function main() {
   const drawdownFromHigh = Number((((latestBar.close - recentHigh) / recentHigh) * 100).toFixed(1));
   const estMaintenance = Number(Math.max(125, Math.min(185, 166 + latestBar.ma60Bias * 1.45)).toFixed(1));
 
+  // Determine clear human-readable session status so users are NEVER confused about dates
+  const isPriceSettled = officialLatestDate === latestBar.date || !isIntradayBar;
+  const isChipsSettled = latestInstDate === latestBar.date;
+  const isMarginSettled = latestMargin.date === latestBar.date;
+
+  let sessionStatus = 'settled';
+  let sessionLabel = '盤後定案';
+  if (isIntradayBar) {
+    sessionStatus = 'intraday';
+    sessionLabel = `盤中試算 ${intradayTimeStr}`;
+  } else if (!isChipsSettled) {
+    sessionStatus = 'post_close';
+    sessionLabel = '收盤價更新（法人與融資盤後補齊）';
+  } else if (!isMarginSettled) {
+    sessionStatus = 'post_chips';
+    sessionLabel = '法人已更新（融資 21:30 定案）';
+  }
+
+  // === ANTI-REGRESSION GUARD ===
+  const outPath = path.resolve('src/data/liveSnapshot.json');
+  const forceWrite = process.argv.includes('--force');
+  try {
+    const existingRaw = await fs.readFile(outPath, 'utf8');
+    const existing = JSON.parse(existingRaw);
+    const prevDate = existing?.latest?.date;
+    if (!forceWrite && prevDate && latestBar.date < prevDate) {
+      throw new Error(
+        `Date regression blocked! Fetched ${latestBar.date} is older than existing ${prevDate}. Keeping existing snapshot.`
+      );
+    }
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+  }
+
   // === STRICT PRE-WRITE SANITY VALIDATION ===
   const checks = [
     ['TAIEX close', latestBar.close > 1000 && Number.isFinite(latestBar.close)],
@@ -364,12 +577,25 @@ async function main() {
 
   const snapshot = {
     syncedAt: new Date().toISOString(),
+    session: {
+      status: sessionStatus,
+      label: sessionLabel,
+      updatedTaipei: nowTaipei.full,
+      priceDate: latestBar.date,
+      chipsDate: latestInstDate,
+      marginDate: latestMargin.date,
+      futuresDate: futuresOiDateIso,
+      vixDate: latestVixDate,
+      isPriceSettled,
+    },
     dataSources: {
-      taiex: `Yahoo Finance ^TWII / TWSE (${latestBar.date})`,
+      taiex: isIntradayBar
+        ? `TWSE MIS 盤中即時 / MI_5MINS_HIST (${latestBar.date} ${intradayTimeStr})`
+        : `TWSE MI_5MINS_HIST 官方收盤 (${latestBar.date})`,
       institutional: `TWSE BFI82U (${latestInstDate}, ${validBfiDays}d exact sum)`,
       margin: `TWSE MI_MARGN (${latestMargin.date} vs ${pastMargin.date})`,
-      futures: `TAIFEX OpenAPI (${latestPcr?.Date || latestBar.date})`,
-      vix: `CBOE / Yahoo ^VIX (${vixDaily.rows[vixDaily.rows.length - 1]?.date})`,
+      futures: `TAIFEX OpenAPI (${futuresOiDateIso})`,
+      vix: `CBOE / Yahoo ^VIX (${latestVixDate})`,
     },
     latest: {
       date: latestBar.date,
@@ -405,10 +631,18 @@ async function main() {
     instruments,
   };
 
-  const outPath = path.resolve('src/data/liveSnapshot.json');
   await fs.writeFile(outPath, JSON.stringify(snapshot, null, 2), 'utf8');
   console.log('Verified & saved live snapshot to', outPath);
-  console.log('Exact 20d foreign sum (Bn):', sumForeign20Bn.toFixed(1), 'over 20d turnover (Bn):', sumTurnover20Bn.toFixed(0), '-> ratio:', foreign20dRatio + '%');
+  console.log('Session:', snapshot.session);
+  console.log('Data Sources:', snapshot.dataSources);
+  console.log(
+    'Exact 20d foreign sum (Bn):',
+    sumForeign20Bn.toFixed(1),
+    'over 20d turnover (Bn):',
+    sumTurnover20Bn.toFixed(0),
+    '-> ratio:',
+    foreign20dRatio + '%'
+  );
   console.log('Indicators:', snapshot.latest.indicators);
 }
 

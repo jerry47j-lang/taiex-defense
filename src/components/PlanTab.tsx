@@ -269,13 +269,13 @@ export const PlanTab: React.FC<PlanTabProps> = ({ plan, onSavePlan }) => {
 
       {/* 3. Data Update Schedule */}
       <section className="rounded-[24px] minimal-card p-5 space-y-3">
-        <h2 className="text-[15px] font-bold text-[#111111] dark:text-white">每日資料更新時間</h2>
+        <h2 className="text-[15px] font-bold text-[#111111] dark:text-white">每日自動更新節奏</h2>
         <div className="space-y-2 text-[12px]">
           {[
-            ['09:05–13:35', '證交所即時指數與美股 VIX（盤中試算）'],
-            ['15:15', '證交所三大法人買賣超與成交值'],
-            ['16:35', '期交所外資台指期未平倉與 Put/Call 比'],
-            ['21:30', '證交所大盤融資餘額定案，鎖定正式狀態'],
+            ['09:40 / 11:30', '證交所即時指數與乖離率（盤中試算）'],
+            ['14:00', '證交所官方收盤價、季線與週線 RSI'],
+            ['16:45', '證交所三大法人買賣超與期交所期權'],
+            ['21:35', '證交所大盤融資餘額定案，鎖定正式狀態'],
           ].map(([time, desc]) => (
             <div key={time} className="flex items-start gap-3">
               <span className="font-num text-[11.5px] font-semibold text-[#111111] dark:text-white w-24 shrink-0">
@@ -285,9 +285,21 @@ export const PlanTab: React.FC<PlanTabProps> = ({ plan, onSavePlan }) => {
             </div>
           ))}
         </div>
-        <p className="text-[11px] text-[#8E8E93] pt-2 border-t border-black/[0.05] dark:border-white/[0.06]">
-          最新同步：{LIVE_DATA.latest.date}。僅呈現客觀歷史資料統計，不構成任何投資建議。
-        </p>
+        <div className="text-[11px] text-[#8E8E93] pt-2.5 border-t border-black/[0.05] dark:border-white/[0.06] space-y-1">
+          <div>
+            指數基準：<span className="font-num text-[#18181B] dark:text-white">{LIVE_DATA.latest.date}</span>
+            {LIVE_DATA.session?.label ? `（${LIVE_DATA.session.label}）` : ''}
+          </div>
+          {LIVE_DATA.session?.chipsDate && (
+            <div>
+              籌碼 / 融資 / 期權基準：
+              <span className="font-num text-[#18181B] dark:text-white">{LIVE_DATA.session.chipsDate}</span> 盤後定案
+            </div>
+          )}
+          <div className="pt-0.5">
+            上次同步：{LIVE_DATA.session?.updatedTaipei ?? LIVE_DATA.latest.date}（台北時間）。僅呈現客觀歷史資料統計，不構成任何投資建議。
+          </div>
+        </div>
       </section>
     </div>
   );

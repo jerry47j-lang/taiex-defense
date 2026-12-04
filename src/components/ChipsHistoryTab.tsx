@@ -869,7 +869,7 @@ export const ChipsHistoryTab: React.FC<ChipsHistoryTabProps> = ({
               </p>
             </div>
             <span className="font-num text-[11px] text-[#8E8E93] shrink-0">
-              {LIVE_DATA.latest.date}
+              {LIVE_DATA.session?.chipsDate ?? LIVE_DATA.latest.date} 盤後
             </span>
           </div>
 

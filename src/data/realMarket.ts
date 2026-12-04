@@ -521,7 +521,7 @@ export const CRASH_ARCHIVE: CrashArchiveEvent[] = [
     firstBounceShockPct: CURRENT_REBOUND_FROM_TROUGH_PCT,
     nsfEntered: true,
     after120dPct: null,
-    summary: `本次真實日 K 走勢：自高點回撤近三成後融資急縮 24.7%，目前已自低點反彈 +${CURRENT_REBOUND_FROM_TROUGH_PCT}%，正接近季線壓力區。`,
+    summary: `本次真實日 K 走勢：自高點回撤近三成後融資急縮 ${Math.abs(LIVE_DATA.latest.indicators.margin20dChange)}%，目前已自低點反彈 +${CURRENT_REBOUND_FROM_TROUGH_PCT}%，正接近季線壓力區。`,
     isCurrent: true,
     troughCandleIndex: k2026.troughIdx,
     klines: k2026.klines,
@@ -789,7 +789,7 @@ export const NSF_RECORDS: NsfRecord[] = [
     investedBn: null,
     profitBn: null,
     returnPct: Number((((LIVE_DATA.latest.close - 39701) / 39701) * 100).toFixed(1)),
-    note: '11/06 授權、11/09 執行（護盤進行中）。授權後大盤一度續探 35,442，目前反彈回升至 42,043（較授權日 +5.9%）。',
+    note: `11/06 授權、11/09 執行（護盤進行中）。授權後大盤一度續探 35,442，最新點位 ${Math.round(LIVE_DATA.latest.close).toLocaleString()}（較授權日 ${LIVE_DATA.latest.close >= 39701 ? '+' : ''}${(((LIVE_DATA.latest.close - 39701) / 39701) * 100).toFixed(1)}%）。`,
     isCurrent: true,
   },
   {

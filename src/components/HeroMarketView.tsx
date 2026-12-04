@@ -4,6 +4,7 @@ import {
   CrashPreset,
   CURRENT_REBOUND_FROM_TROUGH_PCT,
   evaluateConditions,
+  LIVE_DATA,
   RealDailyBar,
   REAL_TROUGH_INDEX,
 } from '../data/realMarket';
@@ -176,12 +177,26 @@ export const HeroMarketView: React.FC<HeroMarketViewProps> = ({
         <section className="rounded-[26px] minimal-card p-5 sm:p-6 space-y-5">
           {/* Top Metadata */}
           <div className="flex items-center justify-between gap-2 text-[12px] text-[#71717A] dark:text-[#A1A1AA]">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center flex-wrap gap-x-2 gap-y-1">
               <span className="font-semibold text-[#18181B] dark:text-white">
                 {activePreset ? `歷史情境 · ${activePreset.label}` : '臺灣加權指數'}
               </span>
               <span>·</span>
               <span className="font-num">{displayDate}</span>
+              {!isHistorical && LIVE_DATA.session?.label && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-[#F5F4F0] dark:bg-[#272A33] text-[#52525B] dark:text-[#D4D6DC] border border-black/[0.06] dark:border-white/[0.1]">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      LIVE_DATA.session.status === 'intraday'
+                        ? 'bg-[#D97706]'
+                        : LIVE_DATA.session.status === 'settled'
+                        ? 'bg-[#16A34A]'
+                        : 'bg-[#71717A]'
+                    }`}
+                  />
+                  {LIVE_DATA.session.label}
+                </span>
+              )}
             </div>
 
             {isHistorical && (
@@ -355,6 +370,15 @@ export const HeroMarketView: React.FC<HeroMarketViewProps> = ({
                   </p>
                 </div>
               )}
+
+              {!isHistorical &&
+                LIVE_DATA.session?.chipsDate &&
+                LIVE_DATA.session.chipsDate !== LIVE_DATA.latest.date && (
+                  <p className="text-[10.5px] text-[#71717A] dark:text-[#9CA3AF] pt-0.5 leading-relaxed">
+                    大盤與乖離為 {LIVE_DATA.latest.date.slice(5)} 即時試算；融資與外資為{' '}
+                    {LIVE_DATA.session.chipsDate.slice(5)} 盤後定案（今日 16:45、21:35 依序更新）。
+                  </p>
+                )}
             </div>
           </div>
 
