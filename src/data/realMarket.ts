@@ -381,6 +381,57 @@ function buildRealBars(): RealDailyBar[] {
 }
 
 export const LIVE_DATA = liveSnapshot;
+
+// Client-side honesty check: never present an old intraday snapshot as if it were live.
+export function getSessionDisplay(now: Date = new Date()): {
+  label: string;
+  tone: 'live' | 'settled' | 'pending' | 'stale';
+  staleNote: string | null;
+} {
+  const s = (LIVE_DATA as any).session as
+    | { status: string; label: string; updatedTaipei: string; priceDate: string }
+    | undefined;
+  if (!s) return { label: '', tone: 'settled', staleNote: null };
+
+  const fmt = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Taipei',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(now);
+  const g = (t: string) => fmt.find((p) => p.type === t)?.value ?? '00';
+  const nowDate = `${g('year')}-${g('month')}-${g('day')}`;
+  const nowTime = `${g('hour') === '24' ? '00' : g('hour')}:${g('minute')}`;
+
+  // Hours since last sync (updatedTaipei is "YYYY-MM-DD HH:MM" Taipei time)
+  const updatedMs = Date.parse(`${s.updatedTaipei.replace(' ', 'T')}:00+08:00`);
+  const ageHours = Number.isFinite(updatedMs) ? (now.getTime() - updatedMs) / 3600000 : 0;
+  const ageText =
+    ageHours >= 24 ? `${Math.floor(ageHours / 24)} 天` : `${Math.max(1, Math.floor(ageHours))} 小時`;
+
+  if (s.status === 'intraday') {
+    const marketStillOpen = nowDate === s.priceDate && nowTime < '13:35';
+    if (marketStillOpen) return { label: s.label, tone: 'live', staleNote: null };
+    const snapTime = s.label.replace('盤中試算', '').trim();
+    return {
+      label: `${snapTime} 盤中快照`,
+      tone: 'stale',
+      staleNote: `這是 ${s.priceDate.slice(5)} ${snapTime} 的盤中數字，收盤資料尚未同步（已 ${ageText}未更新），請以證交所收盤為準。`,
+    };
+  }
+
+  if (ageHours > 30) {
+    return {
+      label: s.label,
+      tone: 'stale',
+      staleNote: `資料已 ${ageText}未更新，數字可能不是最新，請以證交所公告為準。`,
+    };
+  }
+  return { label: s.label, tone: s.status === 'settled' ? 'settled' : 'pending', staleNote: null };
+}
 export const REAL_BARS: RealDailyBar[] = buildRealBars();
 
 export const REAL_PEAK_INDEX = REAL_BARS.reduce(

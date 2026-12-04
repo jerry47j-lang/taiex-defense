@@ -4,6 +4,7 @@ import {
   CrashPreset,
   CURRENT_REBOUND_FROM_TROUGH_PCT,
   evaluateConditions,
+  getSessionDisplay,
   LIVE_DATA,
   RealDailyBar,
   REAL_TROUGH_INDEX,
@@ -57,6 +58,7 @@ export const HeroMarketView: React.FC<HeroMarketViewProps> = ({
   });
 
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const sessionView = useMemo(() => getSessionDisplay(), []);
 
   const latestIdx = bars.length - 1;
   const bar = bars[selectedIndex] ?? bars[latestIdx];
@@ -183,18 +185,26 @@ export const HeroMarketView: React.FC<HeroMarketViewProps> = ({
               </span>
               <span>·</span>
               <span className="font-num">{displayDate}</span>
-              {!isHistorical && LIVE_DATA.session?.label && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-[#F5F4F0] dark:bg-[#272A33] text-[#52525B] dark:text-[#D4D6DC] border border-black/[0.06] dark:border-white/[0.1]">
+              {!isHistorical && sessionView.label && (
+                <span
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold border ${
+                    sessionView.tone === 'stale'
+                      ? 'bg-[#FDF0EC] dark:bg-[#3A2420] text-[#B23A24] dark:text-[#F2A493] border-[#D94E34]/25'
+                      : 'bg-[#F5F4F0] dark:bg-[#272A33] text-[#52525B] dark:text-[#D4D6DC] border-black/[0.06] dark:border-white/[0.1]'
+                  }`}
+                >
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      LIVE_DATA.session.status === 'intraday'
+                      sessionView.tone === 'live'
                         ? 'bg-[#D97706]'
-                        : LIVE_DATA.session.status === 'settled'
+                        : sessionView.tone === 'settled'
                         ? 'bg-[#16A34A]'
+                        : sessionView.tone === 'stale'
+                        ? 'bg-[#D94E34]'
                         : 'bg-[#71717A]'
                     }`}
                   />
-                  {LIVE_DATA.session.label}
+                  {sessionView.label}
                 </span>
               )}
             </div>
@@ -212,6 +222,12 @@ export const HeroMarketView: React.FC<HeroMarketViewProps> = ({
               </button>
             )}
           </div>
+
+          {!isHistorical && sessionView.staleNote && (
+            <p className="-mt-2 text-[11.5px] leading-relaxed text-[#B23A24] dark:text-[#F2A493]">
+              {sessionView.staleNote}
+            </p>
+          )}
 
           {/* Massive Anchor Index */}
           <div className="flex items-baseline flex-wrap gap-x-3 gap-y-1">

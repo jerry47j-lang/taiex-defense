@@ -272,10 +272,10 @@ export const PlanTab: React.FC<PlanTabProps> = ({ plan, onSavePlan }) => {
         <h2 className="text-[15px] font-bold text-[#111111] dark:text-white">每日自動更新節奏</h2>
         <div className="space-y-2 text-[12px]">
           {[
-            ['09:40 / 11:30', '證交所即時指數與乖離率（盤中試算）'],
-            ['14:00', '證交所官方收盤價、季線與週線 RSI'],
-            ['16:45', '證交所三大法人買賣超與期交所期權'],
-            ['21:35', '證交所大盤融資餘額定案，鎖定正式狀態'],
+            ['09:17–13:07', '證交所即時指數與乖離率（每小時盤中試算）'],
+            ['13:52–15:11', '證交所官方收盤價、季線與週線 RSI'],
+            ['16:13–18:41', '證交所三大法人買賣超與期交所期權'],
+            ['21:37–23:43', '證交所大盤融資餘額定案，鎖定正式狀態'],
           ].map(([time, desc]) => (
             <div key={time} className="flex items-start gap-3">
               <span className="font-num text-[11.5px] font-semibold text-[#111111] dark:text-white w-24 shrink-0">

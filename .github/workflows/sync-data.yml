@@ -1,22 +1,36 @@
 name: Sync Taiwan Market Data
 
+# GitHub's scheduled triggers are "best effort": runs can be delayed by 10-60+ min or skipped
+# entirely under load. So each important window has several redundant slots on odd minutes.
+# The sync script is idempotent and refuses to move dates backwards, so extra runs are safe.
 on:
   schedule:
-    # Mon-Fri Taipei time (UTC+8):
-    # 09:40 Taipei (01:40 UTC) - Morning intraday estimate
-    - cron: '40 1 * * 1-5'
-    # 11:30 Taipei (03:30 UTC) - Midday intraday update
-    - cron: '30 3 * * 1-5'
-    # 14:00 Taipei (06:00 UTC) - Official TWSE close, MA60 & Weekly RSI
-    - cron: '0 6 * * 1-5'
-    # 16:45 Taipei (08:45 UTC) - Official TWSE BFI82U + TAIFEX futures & Put/Call Ratio
-    - cron: '45 8 * * 1-5'
-    # 21:35 Taipei (13:35 UTC) - Official TWSE MI_MARGN margin balance (Full settled close)
-    - cron: '35 13 * * 1-5'
+    # Intraday estimates, Taipei 09:17 / 10:17 / 11:17 / 12:17 / 13:07 (UTC+8)
+    - cron: '17 1-4 * * 1-5'
+    - cron: '7 5 * * 1-5'
+    # Official close (MI_5MINS_HIST), Taipei 13:52 / 14:23 / 15:11
+    - cron: '52 5 * * 1-5'
+    - cron: '23 6 * * 1-5'
+    - cron: '11 7 * * 1-5'
+    # Institutional flows + TAIFEX, Taipei 16:13 / 16:47 / 17:29 / 18:41
+    - cron: '13 8 * * 1-5'
+    - cron: '47 8 * * 1-5'
+    - cron: '29 9 * * 1-5'
+    - cron: '41 10 * * 1-5'
+    # Margin settled, Taipei 21:37 / 22:19 / 23:43
+    - cron: '37 13 * * 1-5'
+    - cron: '19 14 * * 1-5'
+    - cron: '43 15 * * 1-5'
+    # Safety net next morning, Taipei 07:23 (Tue-Sat)
+    - cron: '23 23 * * 1-5'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: sync-market-data
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -40,6 +54,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add src/data/liveSnapshot.json
             git commit -m "chore(data): sync Taiwan market snapshot"
+            git pull --rebase origin main
             git push
           else
             echo "No snapshot changes."
