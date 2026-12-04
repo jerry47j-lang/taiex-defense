@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-04T10:34:07.705Z",
+  "syncedAt": "2026-12-04T21:37:08.226Z",
   "session": {
-    "status": "post_chips",
-    "label": "法人已更新（融資 21:30 定案）",
-    "updatedTaipei": "2026-12-04 18:33",
+    "status": "settled",
+    "label": "盤後定案",
+    "updatedTaipei": "2026-12-05 05:36",
     "priceDate": "2026-12-04",
     "chipsDate": "2026-12-04",
-    "marginDate": "2026-12-03",
+    "marginDate": "2026-12-04",
     "futuresDate": "2026-12-03",
     "vixDate": "2026-12-04",
     "isPriceSettled": true
@@ -14,7 +14,7 @@
   "dataSources": {
     "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-04)",
     "institutional": "TWSE BFI82U (2026-12-04, 20d exact sum)",
-    "margin": "TWSE MI_MARGN (2026-12-03 vs 2026-11-05)",
+    "margin": "TWSE MI_MARGN (2026-12-04 vs 2026-11-06)",
     "futures": "TAIFEX OpenAPI (2026-12-03)",
     "vix": "CBOE / Yahoo ^VIX (2026-12-04)"
   },
@@ -28,8 +28,8 @@
     "drawdownFromHigh": -18,
     "turnoverBn": 8834,
     "indicators": {
-      "margin20dChange": -24,
-      "vix": 20.6,
+      "margin20dChange": -18.2,
+      "vix": 21.7,
       "ma60Bias": -8.4,
       "weeklyRsi": 46.8,
       "foreign20dRatio": -3,
@@ -37,15 +37,15 @@
     },
     "chips": {
       "foreignNetBn": -412.2,
-      "trustNetBn": 49.9,
+      "trustNetBn": 74.1,
       "dealerNetBn": -49.2,
       "foreignFuturesOI": -106688,
       "putCallRatio": 71.8,
-      "marginBalanceBn": 4378.9,
-      "marginDailyChangeBn": 37.1,
-      "tsmcPrice": 2260,
-      "tsmcAdrPremium": 9.9,
-      "usdTwd": 33.02
+      "marginBalanceBn": 4369.8,
+      "marginDailyChangeBn": -9.1,
+      "tsmcPrice": 2315,
+      "tsmcAdrPremium": 2.3,
+      "usdTwd": 33.04
     }
   },
   "bars": [
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 44724.02,
       "ma60Bias": -8.4,
-      "vix": 20.6
+      "vix": 21.7
     }
   ],
   "instruments": [
@@ -1375,71 +1375,71 @@
       "symbol": "0050",
       "name": "元大台灣50",
       "category": "大盤 ETF",
-      "price": 96.4,
-      "changePct": -2.82,
+      "price": 99.2,
+      "changePct": 1.95,
       "avgRebound60d": 15.8,
       "avgRebound120d": 24.6,
-      "yearPercentile": 48
+      "yearPercentile": 53
     },
     {
       "symbol": "006208",
       "name": "富邦台50",
       "category": "大盤 ETF",
-      "price": 217.3,
-      "changePct": -2.67,
+      "price": 223.25,
+      "changePct": 1.71,
       "avgRebound60d": 16.1,
       "avgRebound120d": 25.1,
-      "yearPercentile": 45
+      "yearPercentile": 51
     },
     {
       "symbol": "00631L",
       "name": "元大台灣50正2",
       "category": "槓桿 / 反向",
-      "price": 27.38,
-      "changePct": -5.65,
+      "price": 29.02,
+      "changePct": 3.87,
       "avgRebound60d": 31.4,
       "avgRebound120d": 51.8,
-      "yearPercentile": 41
+      "yearPercentile": 45
     },
     {
       "symbol": "00675L",
       "name": "富邦臺灣加權正2",
       "category": "槓桿 / 反向",
-      "price": 229.55,
-      "changePct": -5.81,
+      "price": 243.7,
+      "changePct": 4.15,
       "avgRebound60d": 30.2,
       "avgRebound120d": 49.4,
-      "yearPercentile": 39
+      "yearPercentile": 43
     },
     {
       "symbol": "00632R",
       "name": "元大台灣50反1",
       "category": "槓桿 / 反向",
-      "price": 10.79,
-      "changePct": 3.06,
+      "price": 10.47,
+      "changePct": -2.24,
       "avgRebound60d": -12.6,
       "avgRebound120d": -18.2,
-      "yearPercentile": 47
+      "yearPercentile": 39
     },
     {
       "symbol": "2330",
       "name": "台積電",
       "category": "權值核心",
-      "price": 2260,
-      "changePct": -2.38,
+      "price": 2315,
+      "changePct": 0.22,
       "avgRebound60d": 18.9,
       "avgRebound120d": 31.2,
-      "yearPercentile": 50
+      "yearPercentile": 59
     },
     {
       "symbol": "EWT",
       "name": "iShares 台灣 (美股)",
       "category": "海外連動",
-      "price": 93.79,
-      "changePct": 2.82,
+      "price": 89.84,
+      "changePct": -4.21,
       "avgRebound60d": 16.4,
       "avgRebound120d": 25.2,
-      "yearPercentile": 49
+      "yearPercentile": 44
     }
   ]
 }
