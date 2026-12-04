@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-04T21:37:08.226Z",
+  "syncedAt": "2026-12-04T22:02:05.762Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-05 05:36",
+    "updatedTaipei": "2026-12-05 06:01",
     "priceDate": "2026-12-04",
     "chipsDate": "2026-12-04",
     "marginDate": "2026-12-04",
@@ -43,8 +43,8 @@
       "putCallRatio": 71.8,
       "marginBalanceBn": 4369.8,
       "marginDailyChangeBn": -9.1,
-      "tsmcPrice": 2315,
-      "tsmcAdrPremium": 2.3,
+      "tsmcPrice": 2260,
+      "tsmcAdrPremium": 4.8,
       "usdTwd": 33.04
     }
   },
@@ -1425,11 +1425,11 @@
       "symbol": "2330",
       "name": "台積電",
       "category": "權值核心",
-      "price": 2315,
-      "changePct": 0.22,
+      "price": 2260,
+      "changePct": -2.38,
       "avgRebound60d": 18.9,
       "avgRebound120d": 31.2,
-      "yearPercentile": 59
+      "yearPercentile": 50
     },
     {
       "symbol": "EWT",
