@@ -1,66 +1,54 @@
 {
-  "syncedAt": "2026-12-05T04:26:52.531Z",
+  "syncedAt": "2026-12-07T09:48:04.953Z",
   "session": {
-    "status": "settled",
-    "label": "盤後定案",
-    "updatedTaipei": "2026-12-05 12:26",
-    "priceDate": "2026-12-04",
-    "chipsDate": "2026-12-04",
+    "status": "post_chips",
+    "label": "法人已更新（融資 21:30 定案）",
+    "updatedTaipei": "2026-12-07 17:47",
+    "priceDate": "2026-12-07",
+    "chipsDate": "2026-12-07",
     "marginDate": "2026-12-04",
     "futuresDate": "2026-12-04",
-    "vixDate": "2026-12-04",
+    "vixDate": "2026-12-07",
     "isPriceSettled": true
   },
   "dataSources": {
-    "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-04)",
-    "institutional": "TWSE BFI82U (2026-12-04, 20d exact sum)",
+    "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-07)",
+    "institutional": "TWSE BFI82U (2026-12-07, 20d exact sum)",
     "margin": "TWSE MI_MARGN (2026-12-04 vs 2026-11-06)",
     "futures": "TAIFEX OpenAPI (2026-12-04)",
-    "vix": "CBOE / Yahoo ^VIX (2026-12-04)"
+    "vix": "CBOE / Yahoo ^VIX (2026-12-07)"
   },
   "latest": {
-    "date": "2026-12-04",
-    "close": 40963.46,
-    "change": -1079.63,
-    "changePct": -2.57,
-    "ma60": 44724.02,
+    "date": "2026-12-07",
+    "close": 38886.28,
+    "change": -2077.18,
+    "changePct": -5.07,
+    "ma60": 44583.35,
     "recentHigh": 49968.92,
-    "drawdownFromHigh": -18,
-    "turnoverBn": 8834,
+    "drawdownFromHigh": -22.2,
+    "turnoverBn": 6914,
     "indicators": {
       "margin20dChange": -18.2,
-      "vix": 21.7,
-      "ma60Bias": -8.4,
-      "weeklyRsi": 46.7,
-      "foreign20dRatio": -3,
-      "marginMaintenance": 153.8
+      "vix": 21.4,
+      "ma60Bias": -12.8,
+      "weeklyRsi": 43.4,
+      "foreign20dRatio": -2.6,
+      "marginMaintenance": 147.4
     },
     "chips": {
-      "foreignNetBn": -412.2,
-      "trustNetBn": 74.1,
-      "dealerNetBn": -49.2,
+      "foreignNetBn": -107.1,
+      "trustNetBn": -67.8,
+      "dealerNetBn": -32.5,
       "foreignFuturesOI": -103586,
       "putCallRatio": 57.9,
       "marginBalanceBn": 4369.8,
       "marginDailyChangeBn": -9.1,
-      "tsmcPrice": 2260,
-      "tsmcAdrPremium": 4.4,
-      "usdTwd": 32.92
+      "tsmcPrice": 2140,
+      "tsmcAdrPremium": 10.4,
+      "usdTwd": 32.96
     }
   },
   "bars": [
-    {
-      "date": "2026-06-26",
-      "label": "06/26",
-      "open": 46188.6,
-      "high": 46188.6,
-      "low": 44454.22,
-      "close": 44571.76,
-      "volume": 7695600,
-      "ma60": 41089.73,
-      "ma60Bias": 8.5,
-      "vix": 18.4
-    },
     {
       "date": "2026-06-29",
       "label": "06/29",
@@ -1368,6 +1356,18 @@
       "ma60": 44724.02,
       "ma60Bias": -8.4,
       "vix": 21.7
+    },
+    {
+      "date": "2026-12-07",
+      "label": "12/07",
+      "open": 40456.67,
+      "high": 40456.67,
+      "low": 38886.28,
+      "close": 38886.28,
+      "volume": 0,
+      "ma60": 44583.35,
+      "ma60Bias": -12.8,
+      "vix": 21.4
     }
   ],
   "instruments": [
@@ -1375,61 +1375,61 @@
       "symbol": "0050",
       "name": "元大台灣50",
       "category": "大盤 ETF",
-      "price": 99.2,
-      "changePct": 1.95,
+      "price": 91.65,
+      "changePct": -4.93,
       "avgRebound60d": 15.8,
       "avgRebound120d": 24.6,
-      "yearPercentile": 53
+      "yearPercentile": 39
     },
     {
       "symbol": "006208",
       "name": "富邦台50",
       "category": "大盤 ETF",
-      "price": 223.25,
-      "changePct": 1.71,
+      "price": 206.3,
+      "changePct": -5.06,
       "avgRebound60d": 16.1,
       "avgRebound120d": 25.1,
-      "yearPercentile": 51
+      "yearPercentile": 38
     },
     {
       "symbol": "00631L",
       "name": "元大台灣50正2",
       "category": "槓桿 / 反向",
-      "price": 29.02,
-      "changePct": 3.87,
+      "price": 24.7,
+      "changePct": -9.79,
       "avgRebound60d": 31.4,
       "avgRebound120d": 51.8,
-      "yearPercentile": 45
+      "yearPercentile": 34
     },
     {
       "symbol": "00675L",
       "name": "富邦臺灣加權正2",
       "category": "槓桿 / 反向",
-      "price": 243.7,
-      "changePct": 4.15,
+      "price": 207.6,
+      "changePct": -9.56,
       "avgRebound60d": 30.2,
       "avgRebound120d": 49.4,
-      "yearPercentile": 43
+      "yearPercentile": 33
     },
     {
       "symbol": "00632R",
       "name": "元大台灣50反1",
       "category": "槓桿 / 反向",
-      "price": 10.47,
-      "changePct": -2.24,
+      "price": 11.3,
+      "changePct": 4.73,
       "avgRebound60d": -12.6,
       "avgRebound120d": -18.2,
-      "yearPercentile": 39
+      "yearPercentile": 55
     },
     {
       "symbol": "2330",
       "name": "台積電",
       "category": "權值核心",
-      "price": 2260,
-      "changePct": -2.38,
+      "price": 2140,
+      "changePct": -5.31,
       "avgRebound60d": 18.9,
       "avgRebound120d": 31.2,
-      "yearPercentile": 50
+      "yearPercentile": 38
     },
     {
       "symbol": "EWT",
