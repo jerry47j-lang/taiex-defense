@@ -1,14 +1,14 @@
 {
-  "syncedAt": "2026-12-08T08:17:43.034Z",
+  "syncedAt": "2026-12-08T11:51:31.435Z",
   "session": {
     "status": "post_chips",
     "label": "法人已更新（融資 21:30 定案）",
-    "updatedTaipei": "2026-12-08 16:17",
+    "updatedTaipei": "2026-12-08 19:51",
     "priceDate": "2026-12-08",
     "chipsDate": "2026-12-08",
     "marginDate": "2026-12-07",
     "futuresDate": "2026-12-07",
-    "vixDate": "2026-12-07",
+    "vixDate": "2026-12-08",
     "isPriceSettled": true
   },
   "dataSources": {
@@ -16,7 +16,7 @@
     "institutional": "TWSE BFI82U (2026-12-08, 20d exact sum)",
     "margin": "TWSE MI_MARGN (2026-12-07 vs 2026-11-09)",
     "futures": "TAIFEX OpenAPI (2026-12-07)",
-    "vix": "CBOE / Yahoo ^VIX (2026-12-07)"
+    "vix": "CBOE / Yahoo ^VIX (2026-12-08)"
   },
   "latest": {
     "date": "2026-12-08",
@@ -26,26 +26,26 @@
     "ma60": 44447.87,
     "recentHigh": 49968.92,
     "drawdownFromHigh": -22,
-    "turnoverBn": 6246,
+    "turnoverBn": 6299,
     "indicators": {
       "margin20dChange": -20.8,
-      "vix": 23.3,
+      "vix": 22.3,
       "ma60Bias": -12.3,
-      "weeklyRsi": 43.5,
+      "weeklyRsi": 43.6,
       "foreign20dRatio": -2.6,
       "marginMaintenance": 148.2
     },
     "chips": {
       "foreignNetBn": -249.5,
-      "trustNetBn": -50.5,
+      "trustNetBn": -50.8,
       "dealerNetBn": 18.2,
       "foreignFuturesOI": -96978,
       "putCallRatio": 54.9,
       "marginBalanceBn": 4276.4,
       "marginDailyChangeBn": -93.4,
       "tsmcPrice": 2130,
-      "tsmcAdrPremium": 5.5,
-      "usdTwd": 32.97
+      "tsmcAdrPremium": 5.4,
+      "usdTwd": 32.93
     }
   },
   "bars": [
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 44447.87,
       "ma60Bias": -12.3,
-      "vix": 23.3
+      "vix": 22.3
     }
   ],
   "instruments": [
@@ -1386,7 +1386,7 @@
       "name": "富邦台50",
       "category": "大盤 ETF",
       "price": 205.8,
-      "changePct": -5.29,
+      "changePct": -0.24,
       "avgRebound60d": 16.1,
       "avgRebound120d": 25.1,
       "yearPercentile": 38
