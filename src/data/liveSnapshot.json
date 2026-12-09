@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-09T21:22:42.019Z",
+  "syncedAt": "2026-12-09T22:22:46.861Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-10 05:22",
+    "updatedTaipei": "2026-12-10 06:22",
     "priceDate": "2026-12-09",
     "chipsDate": "2026-12-09",
     "marginDate": "2026-12-09",
@@ -43,8 +43,8 @@
       "putCallRatio": 50.6,
       "marginBalanceBn": 4292,
       "marginDailyChangeBn": 1.1,
-      "tsmcPrice": 2130,
-      "tsmcAdrPremium": 5.8,
+      "tsmcPrice": 2120,
+      "tsmcAdrPremium": 6.3,
       "usdTwd": 33
     }
   },
@@ -1425,7 +1425,7 @@
       "symbol": "2330",
       "name": "台積電",
       "category": "權值核心",
-      "price": 2130,
+      "price": 2120,
       "changePct": -0.47,
       "avgRebound60d": 18.9,
       "avgRebound120d": 31.2,
