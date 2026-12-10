@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-10T11:21:05.180Z",
+  "syncedAt": "2026-12-10T15:22:36.127Z",
   "session": {
-    "status": "post_chips",
-    "label": "法人已更新（融資 21:30 定案）",
-    "updatedTaipei": "2026-12-10 19:20",
+    "status": "settled",
+    "label": "盤後定案",
+    "updatedTaipei": "2026-12-10 23:22",
     "priceDate": "2026-12-10",
     "chipsDate": "2026-12-10",
-    "marginDate": "2026-12-09",
+    "marginDate": "2026-12-10",
     "futuresDate": "2026-12-09",
     "vixDate": "2026-12-10",
     "isPriceSettled": true
@@ -14,7 +14,7 @@
   "dataSources": {
     "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-10)",
     "institutional": "TWSE BFI82U (2026-12-10, 20d exact sum)",
-    "margin": "TWSE MI_MARGN (2026-12-09 vs 2026-11-11)",
+    "margin": "TWSE MI_MARGN (2026-12-10 vs 2026-11-12)",
     "futures": "TAIFEX OpenAPI (2026-12-09)",
     "vix": "CBOE / Yahoo ^VIX (2026-12-10)"
   },
@@ -28,8 +28,8 @@
     "drawdownFromHigh": -22.2,
     "turnoverBn": 6064,
     "indicators": {
-      "margin20dChange": -20.7,
-      "vix": 21.4,
+      "margin20dChange": -18.8,
+      "vix": 21.8,
       "ma60Bias": -12,
       "weeklyRsi": 43.5,
       "foreign20dRatio": -3,
@@ -37,15 +37,15 @@
     },
     "chips": {
       "foreignNetBn": -83,
-      "trustNetBn": 12.6,
+      "trustNetBn": 18.4,
       "dealerNetBn": -4.6,
       "foreignFuturesOI": -97463,
       "putCallRatio": 52.6,
-      "marginBalanceBn": 4292,
-      "marginDailyChangeBn": 1.1,
+      "marginBalanceBn": 4334,
+      "marginDailyChangeBn": 42,
       "tsmcPrice": 2110,
-      "tsmcAdrPremium": 6.9,
-      "usdTwd": 33.04
+      "tsmcAdrPremium": 4,
+      "usdTwd": 33.05
     }
   },
   "bars": [
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 44171.03,
       "ma60Bias": -12,
-      "vix": 21.4
+      "vix": 21.8
     }
   ],
   "instruments": [
@@ -1435,11 +1435,11 @@
       "symbol": "EWT",
       "name": "iShares 台灣 (美股)",
       "category": "海外連動",
-      "price": 87.87,
-      "changePct": 2.13,
+      "price": 85.09,
+      "changePct": -3.16,
       "avgRebound60d": 16.4,
       "avgRebound120d": 25.2,
-      "yearPercentile": 41
+      "yearPercentile": 38
     }
   ]
 }
