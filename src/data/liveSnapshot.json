@@ -1,22 +1,22 @@
 {
-  "syncedAt": "2026-12-10T05:57:17.689Z",
+  "syncedAt": "2026-12-10T11:21:05.180Z",
   "session": {
-    "status": "post_close",
-    "label": "收盤價更新（法人與融資盤後補齊）",
-    "updatedTaipei": "2026-12-10 13:57",
+    "status": "post_chips",
+    "label": "法人已更新（融資 21:30 定案）",
+    "updatedTaipei": "2026-12-10 19:20",
     "priceDate": "2026-12-10",
-    "chipsDate": "2026-12-09",
+    "chipsDate": "2026-12-10",
     "marginDate": "2026-12-09",
     "futuresDate": "2026-12-09",
-    "vixDate": "2026-12-09",
+    "vixDate": "2026-12-10",
     "isPriceSettled": true
   },
   "dataSources": {
     "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-10)",
-    "institutional": "TWSE BFI82U (2026-12-09, 20d exact sum)",
+    "institutional": "TWSE BFI82U (2026-12-10, 20d exact sum)",
     "margin": "TWSE MI_MARGN (2026-12-09 vs 2026-11-11)",
     "futures": "TAIFEX OpenAPI (2026-12-09)",
-    "vix": "CBOE / Yahoo ^VIX (2026-12-09)"
+    "vix": "CBOE / Yahoo ^VIX (2026-12-10)"
   },
   "latest": {
     "date": "2026-12-10",
@@ -26,19 +26,19 @@
     "ma60": 44171.03,
     "recentHigh": 49968.92,
     "drawdownFromHigh": -22.2,
-    "turnoverBn": 5667,
+    "turnoverBn": 6064,
     "indicators": {
       "margin20dChange": -20.7,
-      "vix": 20.7,
+      "vix": 21.4,
       "ma60Bias": -12,
       "weeklyRsi": 43.5,
-      "foreign20dRatio": -2.9,
+      "foreign20dRatio": -3,
       "marginMaintenance": 148.6
     },
     "chips": {
-      "foreignNetBn": -357.3,
-      "trustNetBn": 21.5,
-      "dealerNetBn": -17.6,
+      "foreignNetBn": -83,
+      "trustNetBn": 12.6,
+      "dealerNetBn": -4.6,
       "foreignFuturesOI": -97463,
       "putCallRatio": 52.6,
       "marginBalanceBn": 4292,
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 44171.03,
       "ma60Bias": -12,
-      "vix": 20.7
+      "vix": 21.4
     }
   ],
   "instruments": [
@@ -1376,7 +1376,7 @@
       "name": "元大台灣50",
       "category": "大盤 ETF",
       "price": 91.1,
-      "changePct": -0.22,
+      "changePct": 0.72,
       "avgRebound60d": 15.8,
       "avgRebound120d": 24.6,
       "yearPercentile": 38
@@ -1386,7 +1386,7 @@
       "name": "富邦台50",
       "category": "大盤 ETF",
       "price": 205.65,
-      "changePct": -0.07,
+      "changePct": 1.26,
       "avgRebound60d": 16.1,
       "avgRebound120d": 25.1,
       "yearPercentile": 37
@@ -1396,7 +1396,7 @@
       "name": "元大台灣50正2",
       "category": "槓桿 / 反向",
       "price": 24.57,
-      "changePct": -0.45,
+      "changePct": 1.74,
       "avgRebound60d": 31.4,
       "avgRebound120d": 51.8,
       "yearPercentile": 33
@@ -1406,7 +1406,7 @@
       "name": "富邦臺灣加權正2",
       "category": "槓桿 / 反向",
       "price": 208.6,
-      "changePct": 0.24,
+      "changePct": 2.41,
       "avgRebound60d": 30.2,
       "avgRebound120d": 49.4,
       "yearPercentile": 33
@@ -1416,7 +1416,7 @@
       "name": "元大台灣50反1",
       "category": "槓桿 / 反向",
       "price": 11.27,
-      "changePct": 0.09,
+      "changePct": -0.97,
       "avgRebound60d": -12.6,
       "avgRebound120d": -18.2,
       "yearPercentile": 55
