@@ -1,13 +1,13 @@
 {
-  "syncedAt": "2026-12-10T21:28:15.299Z",
+  "syncedAt": "2026-12-10T23:07:10.439Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-11 05:28",
+    "updatedTaipei": "2026-12-11 07:06",
     "priceDate": "2026-12-10",
     "chipsDate": "2026-12-10",
     "marginDate": "2026-12-10",
-    "futuresDate": "2026-12-09",
+    "futuresDate": "2026-12-10",
     "vixDate": "2026-12-10",
     "isPriceSettled": true
   },
@@ -15,7 +15,7 @@
     "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-10)",
     "institutional": "TWSE BFI82U (2026-12-10, 20d exact sum)",
     "margin": "TWSE MI_MARGN (2026-12-10 vs 2026-11-12)",
-    "futures": "TAIFEX OpenAPI (2026-12-09)",
+    "futures": "TAIFEX OpenAPI (2026-12-10)",
     "vix": "CBOE / Yahoo ^VIX (2026-12-10)"
   },
   "latest": {
@@ -39,13 +39,13 @@
       "foreignNetBn": -83,
       "trustNetBn": 18.4,
       "dealerNetBn": -4.6,
-      "foreignFuturesOI": -97463,
-      "putCallRatio": 52.6,
+      "foreignFuturesOI": -100001,
+      "putCallRatio": 54.8,
       "marginBalanceBn": 4334,
       "marginDailyChangeBn": 42,
-      "tsmcPrice": 2120,
-      "tsmcAdrPremium": 1.1,
-      "usdTwd": 33.06
+      "tsmcPrice": 2110,
+      "tsmcAdrPremium": 1.5,
+      "usdTwd": 33.03
     }
   },
   "bars": [
@@ -1425,11 +1425,11 @@
       "symbol": "2330",
       "name": "台積電",
       "category": "權值核心",
-      "price": 2120,
+      "price": 2110,
       "changePct": -0.47,
       "avgRebound60d": 18.9,
       "avgRebound120d": 31.2,
-      "yearPercentile": 37
+      "yearPercentile": 36
     },
     {
       "symbol": "EWT",
