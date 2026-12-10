@@ -1,39 +1,39 @@
 {
-  "syncedAt": "2026-12-09T23:43:30.846Z",
+  "syncedAt": "2026-12-10T01:07:30.670Z",
   "session": {
-    "status": "settled",
-    "label": "盤後定案",
-    "updatedTaipei": "2026-12-10 07:43",
-    "priceDate": "2026-12-09",
+    "status": "intraday",
+    "label": "盤中試算 09:06",
+    "updatedTaipei": "2026-12-10 09:07",
+    "priceDate": "2026-12-10",
     "chipsDate": "2026-12-09",
     "marginDate": "2026-12-09",
     "futuresDate": "2026-12-08",
     "vixDate": "2026-12-09",
-    "isPriceSettled": true
+    "isPriceSettled": false
   },
   "dataSources": {
-    "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-09)",
+    "taiex": "TWSE MIS 盤中即時 / MI_5MINS_HIST (2026-12-10 09:06)",
     "institutional": "TWSE BFI82U (2026-12-09, 20d exact sum)",
     "margin": "TWSE MI_MARGN (2026-12-09 vs 2026-11-11)",
     "futures": "TAIFEX OpenAPI (2026-12-08)",
     "vix": "CBOE / Yahoo ^VIX (2026-12-09)"
   },
   "latest": {
-    "date": "2026-12-09",
-    "close": 38633.29,
-    "change": -343.52,
-    "changePct": -0.88,
-    "ma60": 44305.37,
+    "date": "2026-12-10",
+    "close": 39511.67,
+    "change": 878.38,
+    "changePct": 2.27,
+    "ma60": 44181.55,
     "recentHigh": 49968.92,
-    "drawdownFromHigh": -22.7,
+    "drawdownFromHigh": -20.9,
     "turnoverBn": 5667,
     "indicators": {
       "margin20dChange": -20.7,
       "vix": 20.7,
-      "ma60Bias": -12.8,
-      "weeklyRsi": 43,
+      "ma60Bias": -10.6,
+      "weeklyRsi": 44.6,
       "foreign20dRatio": -2.9,
-      "marginMaintenance": 147.4
+      "marginMaintenance": 150.6
     },
     "chips": {
       "foreignNetBn": -357.3,
@@ -44,23 +44,11 @@
       "marginBalanceBn": 4292,
       "marginDailyChangeBn": 1.1,
       "tsmcPrice": 2120,
-      "tsmcAdrPremium": 6.3,
+      "tsmcAdrPremium": 5.1,
       "usdTwd": 33
     }
   },
   "bars": [
-    {
-      "date": "2026-07-01",
-      "label": "07/01",
-      "open": 46234.7,
-      "high": 47293.1,
-      "low": 46234.7,
-      "close": 47018.99,
-      "volume": 8429000,
-      "ma60": 41767.64,
-      "ma60Bias": 12.6,
-      "vix": 16.6
-    },
     {
       "date": "2026-07-02",
       "label": "07/02",
@@ -1368,6 +1356,18 @@
       "ma60": 44305.37,
       "ma60Bias": -12.8,
       "vix": 20.7
+    },
+    {
+      "date": "2026-12-10",
+      "label": "12/10",
+      "open": 39108.59,
+      "high": 39553.16,
+      "low": 39108.59,
+      "close": 39511.67,
+      "volume": 0,
+      "ma60": 44181.55,
+      "ma60Bias": -10.6,
+      "vix": 20.7
     }
   ],
   "instruments": [
@@ -1379,7 +1379,7 @@
       "changePct": -0.38,
       "avgRebound60d": 15.8,
       "avgRebound120d": 24.6,
-      "yearPercentile": 39
+      "yearPercentile": 38
     },
     {
       "symbol": "006208",
@@ -1435,11 +1435,11 @@
       "symbol": "EWT",
       "name": "iShares 台灣 (美股)",
       "category": "海外連動",
-      "price": 87.87,
-      "changePct": 2.13,
+      "price": 86.04,
+      "changePct": 1.38,
       "avgRebound60d": 16.4,
       "avgRebound120d": 25.2,
-      "yearPercentile": 41
+      "yearPercentile": 39
     }
   ]
 }
