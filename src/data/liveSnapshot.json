@@ -1,11 +1,11 @@
 {
-  "syncedAt": "2026-12-11T06:47:26.949Z",
+  "syncedAt": "2026-12-11T07:09:53.027Z",
   "session": {
-    "status": "post_close",
-    "label": "收盤價更新（法人與融資盤後補齊）",
-    "updatedTaipei": "2026-12-11 14:47",
+    "status": "post_chips",
+    "label": "法人已更新（融資 21:30 定案）",
+    "updatedTaipei": "2026-12-11 15:09",
     "priceDate": "2026-12-11",
-    "chipsDate": "2026-12-10",
+    "chipsDate": "2026-12-11",
     "marginDate": "2026-12-10",
     "futuresDate": "2026-12-10",
     "vixDate": "2026-12-10",
@@ -13,7 +13,7 @@
   },
   "dataSources": {
     "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-11)",
-    "institutional": "TWSE BFI82U (2026-12-10, 20d exact sum)",
+    "institutional": "TWSE BFI82U (2026-12-11, 20d exact sum)",
     "margin": "TWSE MI_MARGN (2026-12-10 vs 2026-11-12)",
     "futures": "TAIFEX OpenAPI (2026-12-10)",
     "vix": "CBOE / Yahoo ^VIX (2026-12-10)"
@@ -26,26 +26,26 @@
     "ma60": 44014.85,
     "recentHigh": 49968.92,
     "drawdownFromHigh": -26.3,
-    "turnoverBn": 6064,
+    "turnoverBn": 6135,
     "indicators": {
       "margin20dChange": -18.8,
       "vix": 26.2,
       "ma60Bias": -16.4,
       "weeklyRsi": 40.3,
-      "foreign20dRatio": -3,
+      "foreign20dRatio": -3.5,
       "marginMaintenance": 142.2
     },
     "chips": {
-      "foreignNetBn": -83,
-      "trustNetBn": 18.4,
-      "dealerNetBn": -4.6,
+      "foreignNetBn": -501.9,
+      "trustNetBn": -97.5,
+      "dealerNetBn": -108.5,
       "foreignFuturesOI": -100001,
       "putCallRatio": 54.8,
       "marginBalanceBn": 4334,
       "marginDailyChangeBn": 42,
       "tsmcPrice": 2010,
-      "tsmcAdrPremium": 6.7,
-      "usdTwd": 33.06
+      "tsmcAdrPremium": 6.6,
+      "usdTwd": 33.04
     }
   },
   "bars": [
