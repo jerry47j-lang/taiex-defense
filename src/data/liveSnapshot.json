@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-12T01:56:22.472Z",
+  "syncedAt": "2026-12-12T02:41:30.805Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-12 09:56",
+    "updatedTaipei": "2026-12-12 10:41",
     "priceDate": "2026-12-11",
     "chipsDate": "2026-12-11",
     "marginDate": "2026-12-11",
@@ -31,7 +31,7 @@
       "margin20dChange": -21,
       "vix": 23.3,
       "ma60Bias": -16.4,
-      "weeklyRsi": 40.3,
+      "weeklyRsi": 40.5,
       "foreign20dRatio": -3.5,
       "marginMaintenance": 142.2
     },
@@ -44,7 +44,7 @@
       "marginBalanceBn": 4238.2,
       "marginDailyChangeBn": -95.8,
       "tsmcPrice": 2010,
-      "tsmcAdrPremium": 6.6,
+      "tsmcAdrPremium": 8.8,
       "usdTwd": 33.04
     }
   },
@@ -1364,7 +1364,7 @@
       "high": 37758.85,
       "low": 36743.82,
       "close": 36814.39,
-      "volume": 0,
+      "volume": 3048700,
       "ma60": 44014.85,
       "ma60Bias": -16.4,
       "vix": 23.3
@@ -1435,11 +1435,11 @@
       "symbol": "EWT",
       "name": "iShares 台灣 (美股)",
       "category": "海外連動",
-      "price": 83.2,
-      "changePct": -5.31,
+      "price": 82.39,
+      "changePct": -0.97,
       "avgRebound60d": 16.4,
       "avgRebound120d": 25.2,
-      "yearPercentile": 35
+      "yearPercentile": 34
     }
   ]
 }
