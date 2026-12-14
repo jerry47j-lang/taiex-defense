@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-14T15:37:55.222Z",
+  "syncedAt": "2026-12-14T22:20:40.732Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-14 23:37",
+    "updatedTaipei": "2026-12-15 06:20",
     "priceDate": "2026-12-14",
     "chipsDate": "2026-12-14",
     "marginDate": "2026-12-14",
@@ -29,7 +29,7 @@
     "turnoverBn": 6391,
     "indicators": {
       "margin20dChange": -20,
-      "vix": 22.3,
+      "vix": 24.6,
       "ma60Bias": -15.6,
       "weeklyRsi": 40.9,
       "foreign20dRatio": -3,
@@ -44,8 +44,8 @@
       "marginBalanceBn": 4196.5,
       "marginDailyChangeBn": -41.7,
       "tsmcPrice": 2050,
-      "tsmcAdrPremium": 7.2,
-      "usdTwd": 33.03
+      "tsmcAdrPremium": 4.2,
+      "usdTwd": 33.06
     }
   },
   "bars": [
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 43867.62,
       "ma60Bias": -15.6,
-      "vix": 22.3
+      "vix": 24.6
     }
   ],
   "instruments": [
@@ -1385,11 +1385,11 @@
       "symbol": "006208",
       "name": "富邦台50",
       "category": "大盤 ETF",
-      "price": 195.95,
-      "changePct": 1.16,
+      "price": 193.7,
+      "changePct": -5.81,
       "avgRebound60d": 16.1,
       "avgRebound120d": 25.1,
-      "yearPercentile": 33
+      "yearPercentile": 32
     },
     {
       "symbol": "00631L",
@@ -1435,11 +1435,11 @@
       "symbol": "EWT",
       "name": "iShares 台灣 (美股)",
       "category": "海外連動",
-      "price": 82.65,
-      "changePct": 0.32,
+      "price": 80.57,
+      "changePct": -2.21,
       "avgRebound60d": 16.4,
       "avgRebound120d": 25.2,
-      "yearPercentile": 34
+      "yearPercentile": 33
     }
   ]
 }
