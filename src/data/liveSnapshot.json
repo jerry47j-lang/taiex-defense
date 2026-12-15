@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-15T11:30:01.469Z",
+  "syncedAt": "2026-12-15T12:13:40.395Z",
   "session": {
     "status": "post_chips",
     "label": "法人已更新（融資 21:30 定案）",
-    "updatedTaipei": "2026-12-15 19:29",
+    "updatedTaipei": "2026-12-15 20:13",
     "priceDate": "2026-12-15",
     "chipsDate": "2026-12-15",
     "marginDate": "2026-12-14",
@@ -37,15 +37,15 @@
     },
     "chips": {
       "foreignNetBn": -89.8,
-      "trustNetBn": -214,
+      "trustNetBn": -198.7,
       "dealerNetBn": 5.3,
       "foreignFuturesOI": -91932,
       "putCallRatio": 60.7,
       "marginBalanceBn": 4196.5,
       "marginDailyChangeBn": -41.7,
       "tsmcPrice": 2000,
-      "tsmcAdrPremium": 6.9,
-      "usdTwd": 33.09
+      "tsmcAdrPremium": 7,
+      "usdTwd": 33.1
     }
   },
   "bars": [
