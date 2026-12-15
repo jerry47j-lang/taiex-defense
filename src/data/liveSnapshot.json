@@ -1,14 +1,14 @@
 {
-  "syncedAt": "2026-12-15T07:58:02.075Z",
+  "syncedAt": "2026-12-15T10:58:18.499Z",
   "session": {
     "status": "post_chips",
     "label": "法人已更新（融資 21:30 定案）",
-    "updatedTaipei": "2026-12-15 15:57",
+    "updatedTaipei": "2026-12-15 18:58",
     "priceDate": "2026-12-15",
     "chipsDate": "2026-12-15",
     "marginDate": "2026-12-14",
     "futuresDate": "2026-12-14",
-    "vixDate": "2026-12-14",
+    "vixDate": "2026-12-15",
     "isPriceSettled": true
   },
   "dataSources": {
@@ -16,7 +16,7 @@
     "institutional": "TWSE BFI82U (2026-12-15, 20d exact sum)",
     "margin": "TWSE MI_MARGN (2026-12-14 vs 2026-11-16)",
     "futures": "TAIFEX OpenAPI (2026-12-14)",
-    "vix": "CBOE / Yahoo ^VIX (2026-12-14)"
+    "vix": "CBOE / Yahoo ^VIX (2026-12-15)"
   },
   "latest": {
     "date": "2026-12-15",
@@ -26,10 +26,10 @@
     "ma60": 43710.79,
     "recentHigh": 49968.92,
     "drawdownFromHigh": -27.8,
-    "turnoverBn": 6226,
+    "turnoverBn": 6280,
     "indicators": {
       "margin20dChange": -20,
-      "vix": 24.6,
+      "vix": 24.1,
       "ma60Bias": -17.4,
       "weeklyRsi": 39.6,
       "foreign20dRatio": -2.9,
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 43710.79,
       "ma60Bias": -17.4,
-      "vix": 24.6
+      "vix": 24.1
     }
   ],
   "instruments": [
@@ -1386,7 +1386,7 @@
       "name": "富邦台50",
       "category": "大盤 ETF",
       "price": 191.4,
-      "changePct": -1.19,
+      "changePct": -2.32,
       "avgRebound60d": 16.1,
       "avgRebound120d": 25.1,
       "yearPercentile": 31
