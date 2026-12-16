@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-16T06:46:33.239Z",
+  "syncedAt": "2026-12-16T06:59:43.615Z",
   "session": {
     "status": "post_close",
     "label": "收盤價更新（法人與融資盤後補齊）",
-    "updatedTaipei": "2026-12-16 14:46",
+    "updatedTaipei": "2026-12-16 14:58",
     "priceDate": "2026-12-16",
     "chipsDate": "2026-12-15",
     "marginDate": "2026-12-15",
@@ -45,7 +45,7 @@
       "marginDailyChangeBn": -16,
       "tsmcPrice": 2020,
       "tsmcAdrPremium": 5.9,
-      "usdTwd": 33.08
+      "usdTwd": 33.1
     }
   },
   "bars": [
