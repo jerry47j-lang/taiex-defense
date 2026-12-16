@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-16T12:21:10.642Z",
+  "syncedAt": "2026-12-16T15:55:13.667Z",
   "session": {
-    "status": "post_chips",
-    "label": "法人已更新（融資 21:30 定案）",
-    "updatedTaipei": "2026-12-16 20:21",
+    "status": "settled",
+    "label": "盤後定案",
+    "updatedTaipei": "2026-12-16 23:54",
     "priceDate": "2026-12-16",
     "chipsDate": "2026-12-16",
-    "marginDate": "2026-12-15",
+    "marginDate": "2026-12-16",
     "futuresDate": "2026-12-15",
     "vixDate": "2026-12-16",
     "isPriceSettled": true
@@ -14,7 +14,7 @@
   "dataSources": {
     "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-16)",
     "institutional": "TWSE BFI82U (2026-12-16, 20d exact sum)",
-    "margin": "TWSE MI_MARGN (2026-12-15 vs 2026-11-17)",
+    "margin": "TWSE MI_MARGN (2026-12-16 vs 2026-11-18)",
     "futures": "TAIFEX OpenAPI (2026-12-15)",
     "vix": "CBOE / Yahoo ^VIX (2026-12-16)"
   },
@@ -28,10 +28,10 @@
     "drawdownFromHigh": -26.2,
     "turnoverBn": 8955,
     "indicators": {
-      "margin20dChange": -17.8,
-      "vix": 24.6,
+      "margin20dChange": -17.4,
+      "vix": 24.9,
       "ma60Bias": -15.4,
-      "weeklyRsi": 40.7,
+      "weeklyRsi": 41.2,
       "foreign20dRatio": -2.5,
       "marginMaintenance": 143.7
     },
@@ -41,11 +41,11 @@
       "dealerNetBn": 33.7,
       "foreignFuturesOI": -93429,
       "putCallRatio": 58.5,
-      "marginBalanceBn": 4180.5,
-      "marginDailyChangeBn": -16,
+      "marginBalanceBn": 4196.5,
+      "marginDailyChangeBn": 16,
       "tsmcPrice": 2020,
-      "tsmcAdrPremium": 5.9,
-      "usdTwd": 33.08
+      "tsmcAdrPremium": 8.2,
+      "usdTwd": 33.07
     }
   },
   "bars": [
@@ -1352,10 +1352,10 @@
       "high": 36694.53,
       "low": 35980.87,
       "close": 36102.06,
-      "volume": 0,
+      "volume": 3210000,
       "ma60": 43710.79,
       "ma60Bias": -17.4,
-      "vix": 24.6
+      "vix": 25.4
     },
     {
       "date": "2026-12-16",
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 43561.09,
       "ma60Bias": -15.4,
-      "vix": 24.6
+      "vix": 24.9
     }
   ],
   "instruments": [
@@ -1435,11 +1435,11 @@
       "symbol": "EWT",
       "name": "iShares 台灣 (美股)",
       "category": "海外連動",
-      "price": 80.57,
-      "changePct": -2.21,
+      "price": 73.85,
+      "changePct": 4.13,
       "avgRebound60d": 16.4,
       "avgRebound120d": 25.2,
-      "yearPercentile": 33
+      "yearPercentile": 28
     }
   ]
 }
