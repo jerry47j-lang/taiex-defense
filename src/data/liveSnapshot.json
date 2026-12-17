@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-17T11:35:58.569Z",
+  "syncedAt": "2026-12-17T11:57:32.246Z",
   "session": {
     "status": "post_chips",
     "label": "法人已更新（融資 21:30 定案）",
-    "updatedTaipei": "2026-12-17 19:35",
+    "updatedTaipei": "2026-12-17 19:57",
     "priceDate": "2026-12-17",
     "chipsDate": "2026-12-17",
     "marginDate": "2026-12-16",
@@ -29,7 +29,7 @@
     "turnoverBn": 7649,
     "indicators": {
       "margin20dChange": -17.4,
-      "vix": 22,
+      "vix": 22.2,
       "ma60Bias": -11.9,
       "weeklyRsi": 43.6,
       "foreign20dRatio": -2.4,
@@ -37,7 +37,7 @@
     },
     "chips": {
       "foreignNetBn": -96.2,
-      "trustNetBn": 168.8,
+      "trustNetBn": 195.1,
       "dealerNetBn": 56.9,
       "foreignFuturesOI": -99571,
       "putCallRatio": 33.7,
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 43427.41,
       "ma60Bias": -11.9,
-      "vix": 22
+      "vix": 22.2
     }
   ],
   "instruments": [
