@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-18T13:00:19.349Z",
+  "syncedAt": "2026-12-18T13:48:22.620Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-18 20:59",
+    "updatedTaipei": "2026-12-18 21:47",
     "priceDate": "2026-12-18",
     "chipsDate": "2026-12-18",
     "marginDate": "2026-12-18",
@@ -29,7 +29,7 @@
     "turnoverBn": 10597,
     "indicators": {
       "margin20dChange": -3,
-      "vix": 20.7,
+      "vix": 20.8,
       "ma60Bias": -11.2,
       "weeklyRsi": 43.7,
       "foreign20dRatio": -2.2,
@@ -45,7 +45,7 @@
       "marginDailyChangeBn": -25.7,
       "tsmcPrice": 2125,
       "tsmcAdrPremium": 11.2,
-      "usdTwd": 33.1
+      "usdTwd": 33.09
     }
   },
   "bars": [
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 43281.68,
       "ma60Bias": -11.2,
-      "vix": 20.7
+      "vix": 20.8
     }
   ],
   "instruments": [
