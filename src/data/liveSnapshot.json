@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-18T11:10:19.871Z",
+  "syncedAt": "2026-12-18T11:40:05.238Z",
   "session": {
     "status": "post_chips",
     "label": "法人已更新（融資 21:30 定案）",
-    "updatedTaipei": "2026-12-18 19:10",
+    "updatedTaipei": "2026-12-18 19:39",
     "priceDate": "2026-12-18",
     "chipsDate": "2026-12-18",
     "marginDate": "2026-12-17",
@@ -45,7 +45,7 @@
       "marginDailyChangeBn": 48.8,
       "tsmcPrice": 2125,
       "tsmcAdrPremium": 11.3,
-      "usdTwd": 33.13
+      "usdTwd": 33.12
     }
   },
   "bars": [
