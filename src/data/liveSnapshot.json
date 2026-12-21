@@ -1,13 +1,13 @@
 {
-  "syncedAt": "2026-12-21T22:06:31.691Z",
+  "syncedAt": "2026-12-21T22:44:50.148Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-22 06:06",
+    "updatedTaipei": "2026-12-22 06:44",
     "priceDate": "2026-12-21",
     "chipsDate": "2026-12-21",
     "marginDate": "2026-12-21",
-    "futuresDate": "2026-12-18",
+    "futuresDate": "2026-12-21",
     "vixDate": "2026-12-21",
     "isPriceSettled": true
   },
@@ -15,7 +15,7 @@
     "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-21)",
     "institutional": "TWSE BFI82U (2026-12-21, 20d exact sum)",
     "margin": "TWSE MI_MARGN (2026-12-21 vs 2026-11-23)",
-    "futures": "TAIFEX OpenAPI (2026-12-18)",
+    "futures": "TAIFEX OpenAPI (2026-12-21)",
     "vix": "CBOE / Yahoo ^VIX (2026-12-21)"
   },
   "latest": {
@@ -39,8 +39,8 @@
       "foreignNetBn": 505.6,
       "trustNetBn": 41.8,
       "dealerNetBn": 97.8,
-      "foreignFuturesOI": -104631,
-      "putCallRatio": 38,
+      "foreignFuturesOI": -107488,
+      "putCallRatio": 56,
       "marginBalanceBn": 4240.1,
       "marginDailyChangeBn": 20.4,
       "tsmcPrice": 2195,
