@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-21T19:57:25.642Z",
+  "syncedAt": "2026-12-21T21:49:32.203Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-22 03:57",
+    "updatedTaipei": "2026-12-22 05:49",
     "priceDate": "2026-12-21",
     "chipsDate": "2026-12-21",
     "marginDate": "2026-12-21",
@@ -29,7 +29,7 @@
     "turnoverBn": 7537,
     "indicators": {
       "margin20dChange": -2.3,
-      "vix": 17.1,
+      "vix": 17,
       "ma60Bias": -8.4,
       "weeklyRsi": 45.7,
       "foreign20dRatio": -1.7,
@@ -43,9 +43,9 @@
       "putCallRatio": 38,
       "marginBalanceBn": 4240.1,
       "marginDailyChangeBn": 20.4,
-      "tsmcPrice": 2125,
-      "tsmcAdrPremium": 10.3,
-      "usdTwd": 33.02
+      "tsmcPrice": 2195,
+      "tsmcAdrPremium": 7.7,
+      "usdTwd": 33.01
     }
   },
   "bars": [
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 43145.05,
       "ma60Bias": -8.4,
-      "vix": 17.1
+      "vix": 17
     }
   ],
   "instruments": [
@@ -1425,18 +1425,18 @@
       "symbol": "2330",
       "name": "台積電",
       "category": "權值核心",
-      "price": 2125,
-      "changePct": 1.67,
+      "price": 2195,
+      "changePct": 3.29,
       "avgRebound60d": 18.9,
       "avgRebound120d": 31.2,
-      "yearPercentile": 36
+      "yearPercentile": 41
     },
     {
       "symbol": "EWT",
       "name": "iShares 台灣 (美股)",
       "category": "海外連動",
-      "price": 78.72,
-      "changePct": 0.18,
+      "price": 79.14,
+      "changePct": 0.71,
       "avgRebound60d": 16.4,
       "avgRebound120d": 25.2,
       "yearPercentile": 32
