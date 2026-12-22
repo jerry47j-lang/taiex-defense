@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-22T16:14:13.837Z",
+  "syncedAt": "2026-12-22T17:02:10.752Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-23 00:14",
+    "updatedTaipei": "2026-12-23 01:01",
     "priceDate": "2026-12-22",
     "chipsDate": "2026-12-22",
     "marginDate": "2026-12-22",
@@ -44,7 +44,7 @@
       "marginBalanceBn": 4243.3,
       "marginDailyChangeBn": 3.2,
       "tsmcPrice": 2195,
-      "tsmcAdrPremium": 3.3,
+      "tsmcAdrPremium": 3.4,
       "usdTwd": 33.1
     }
   },
