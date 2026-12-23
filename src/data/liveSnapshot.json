@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-23T19:41:49.102Z",
+  "syncedAt": "2026-12-23T19:59:00.309Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-24 03:41",
+    "updatedTaipei": "2026-12-24 03:58",
     "priceDate": "2026-12-23",
     "chipsDate": "2026-12-23",
     "marginDate": "2026-12-23",
@@ -1435,8 +1435,8 @@
       "symbol": "EWT",
       "name": "iShares 台灣 (美股)",
       "category": "海外連動",
-      "price": 74.56,
-      "changePct": -5.79,
+      "price": 74.57,
+      "changePct": -5.77,
       "avgRebound60d": 16.4,
       "avgRebound120d": 25.2,
       "yearPercentile": 27
