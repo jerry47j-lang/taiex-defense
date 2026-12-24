@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-24T12:50:54.975Z",
+  "syncedAt": "2026-12-24T14:06:32.676Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-24 20:50",
+    "updatedTaipei": "2026-12-24 22:04",
     "priceDate": "2026-12-24",
     "chipsDate": "2026-12-24",
     "marginDate": "2026-12-24",
@@ -29,7 +29,7 @@
     "turnoverBn": 5883,
     "indicators": {
       "margin20dChange": -3.2,
-      "vix": 15.6,
+      "vix": 15.4,
       "ma60Bias": -10.8,
       "weeklyRsi": 43.5,
       "foreign20dRatio": -0.2,
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 42644.99,
       "ma60Bias": -10.8,
-      "vix": 15.6
+      "vix": 15.4
     }
   ],
   "instruments": [
