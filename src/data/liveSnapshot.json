@@ -1,13 +1,13 @@
 {
-  "syncedAt": "2026-12-24T20:52:34.943Z",
+  "syncedAt": "2026-12-25T03:12:23.721Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-25 04:52",
+    "updatedTaipei": "2026-12-25 11:12",
     "priceDate": "2026-12-24",
     "chipsDate": "2026-12-24",
     "marginDate": "2026-12-24",
-    "futuresDate": "2026-12-23",
+    "futuresDate": "2026-12-24",
     "vixDate": "2026-12-24",
     "isPriceSettled": true
   },
@@ -15,7 +15,7 @@
     "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-24)",
     "institutional": "TWSE BFI82U (2026-12-24, 20d exact sum)",
     "margin": "TWSE MI_MARGN (2026-12-24 vs 2026-11-26)",
-    "futures": "TAIFEX OpenAPI (2026-12-23)",
+    "futures": "TAIFEX OpenAPI (2026-12-24)",
     "vix": "CBOE / Yahoo ^VIX (2026-12-24)"
   },
   "latest": {
@@ -31,7 +31,7 @@
       "margin20dChange": -3.2,
       "vix": 14.8,
       "ma60Bias": -10.8,
-      "weeklyRsi": 43.5,
+      "weeklyRsi": 43.1,
       "foreign20dRatio": -0.2,
       "marginMaintenance": 150.3
     },
@@ -39,12 +39,12 @@
       "foreignNetBn": 253,
       "trustNetBn": -49.9,
       "dealerNetBn": 20.7,
-      "foreignFuturesOI": -98603,
-      "putCallRatio": 45.5,
+      "foreignFuturesOI": -99484,
+      "putCallRatio": 60,
       "marginBalanceBn": 4204,
       "marginDailyChangeBn": 1.7,
-      "tsmcPrice": 2065,
-      "tsmcAdrPremium": 11.2,
+      "tsmcPrice": 2120,
+      "tsmcAdrPremium": 8.3,
       "usdTwd": 32.99
     }
   },
@@ -1364,7 +1364,7 @@
       "high": 38215.63,
       "low": 37460.48,
       "close": 38040.02,
-      "volume": 0,
+      "volume": 3445000,
       "ma60": 42644.99,
       "ma60Bias": -10.8,
       "vix": 14.8
@@ -1425,11 +1425,11 @@
       "symbol": "2330",
       "name": "台積電",
       "category": "權值核心",
-      "price": 2065,
-      "changePct": -3.73,
+      "price": 2120,
+      "changePct": 2.66,
       "avgRebound60d": 18.9,
       "avgRebound120d": 31.2,
-      "yearPercentile": 32
+      "yearPercentile": 35
     },
     {
       "symbol": "EWT",
