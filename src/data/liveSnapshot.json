@@ -1,13 +1,13 @@
 {
-  "syncedAt": "2026-12-28T21:10:18.998Z",
+  "syncedAt": "2026-12-28T23:30:08.878Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-29 05:10",
+    "updatedTaipei": "2026-12-29 07:30",
     "priceDate": "2026-12-28",
     "chipsDate": "2026-12-28",
     "marginDate": "2026-12-28",
-    "futuresDate": "2026-12-24",
+    "futuresDate": "2026-12-28",
     "vixDate": "2026-12-28",
     "isPriceSettled": true
   },
@@ -15,7 +15,7 @@
     "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-28)",
     "institutional": "TWSE BFI82U (2026-12-28, 20d exact sum)",
     "margin": "TWSE MI_MARGN (2026-12-28 vs 2026-11-27)",
-    "futures": "TAIFEX OpenAPI (2026-12-24)",
+    "futures": "TAIFEX OpenAPI (2026-12-28)",
     "vix": "CBOE / Yahoo ^VIX (2026-12-28)"
   },
   "latest": {
@@ -29,7 +29,7 @@
     "turnoverBn": 5467,
     "indicators": {
       "margin20dChange": -2.9,
-      "vix": 15.5,
+      "vix": 15.4,
       "ma60Bias": -10.9,
       "weeklyRsi": 42.8,
       "foreign20dRatio": 0,
@@ -39,12 +39,12 @@
       "foreignNetBn": 17.1,
       "trustNetBn": 23.4,
       "dealerNetBn": -6.3,
-      "foreignFuturesOI": -99484,
-      "putCallRatio": 60,
+      "foreignFuturesOI": -98632,
+      "putCallRatio": 44.2,
       "marginBalanceBn": 4177.3,
       "marginDailyChangeBn": -26.7,
       "tsmcPrice": 2120,
-      "tsmcAdrPremium": 8.6,
+      "tsmcAdrPremium": 8.5,
       "usdTwd": 33.06
     }
   },
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 42482.3,
       "ma60Bias": -10.9,
-      "vix": 15.5
+      "vix": 15.4
     }
   ],
   "instruments": [
@@ -1426,17 +1426,17 @@
       "name": "台積電",
       "category": "權值核心",
       "price": 2120,
-      "changePct": 2.66,
+      "changePct": 0,
       "avgRebound60d": 18.9,
       "avgRebound120d": 31.2,
-      "yearPercentile": 35
+      "yearPercentile": 34
     },
     {
       "symbol": "EWT",
       "name": "iShares 台灣 (美股)",
       "category": "海外連動",
-      "price": 75.89,
-      "changePct": 0.58,
+      "price": 75.88,
+      "changePct": 0.57,
       "avgRebound60d": 16.4,
       "avgRebound120d": 25.2,
       "yearPercentile": 28
