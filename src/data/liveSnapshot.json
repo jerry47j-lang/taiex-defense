@@ -1,22 +1,22 @@
 {
-  "syncedAt": "2026-12-28T08:04:22.937Z",
+  "syncedAt": "2026-12-28T14:05:16.419Z",
   "session": {
-    "status": "post_chips",
-    "label": "法人已更新（融資 21:30 定案）",
-    "updatedTaipei": "2026-12-28 16:03",
+    "status": "settled",
+    "label": "盤後定案",
+    "updatedTaipei": "2026-12-28 22:05",
     "priceDate": "2026-12-28",
     "chipsDate": "2026-12-28",
-    "marginDate": "2026-12-24",
+    "marginDate": "2026-12-28",
     "futuresDate": "2026-12-24",
-    "vixDate": "2026-12-24",
+    "vixDate": "2026-12-28",
     "isPriceSettled": true
   },
   "dataSources": {
     "taiex": "TWSE MI_5MINS_HIST 官方收盤 (2026-12-28)",
     "institutional": "TWSE BFI82U (2026-12-28, 20d exact sum)",
-    "margin": "TWSE MI_MARGN (2026-12-24 vs 2026-11-26)",
+    "margin": "TWSE MI_MARGN (2026-12-28 vs 2026-11-27)",
     "futures": "TAIFEX OpenAPI (2026-12-24)",
-    "vix": "CBOE / Yahoo ^VIX (2026-12-24)"
+    "vix": "CBOE / Yahoo ^VIX (2026-12-28)"
   },
   "latest": {
     "date": "2026-12-28",
@@ -26,26 +26,26 @@
     "ma60": 42482.3,
     "recentHigh": 49968.92,
     "drawdownFromHigh": -24.2,
-    "turnoverBn": 5406,
+    "turnoverBn": 5467,
     "indicators": {
-      "margin20dChange": -3.2,
-      "vix": 14.8,
+      "margin20dChange": -2.9,
+      "vix": 17,
       "ma60Bias": -10.9,
       "weeklyRsi": 42.8,
       "foreign20dRatio": 0,
       "marginMaintenance": 150.2
     },
     "chips": {
-      "foreignNetBn": 14.7,
-      "trustNetBn": 17.9,
+      "foreignNetBn": 17.1,
+      "trustNetBn": 23.4,
       "dealerNetBn": -6.3,
       "foreignFuturesOI": -99484,
       "putCallRatio": 60,
-      "marginBalanceBn": 4204,
-      "marginDailyChangeBn": 1.7,
+      "marginBalanceBn": 4177.3,
+      "marginDailyChangeBn": -26.7,
       "tsmcPrice": 2120,
       "tsmcAdrPremium": 8.5,
-      "usdTwd": 33.04
+      "usdTwd": 33.05
     }
   },
   "bars": [
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 42482.3,
       "ma60Bias": -10.9,
-      "vix": 14.8
+      "vix": 17
     }
   ],
   "instruments": [
