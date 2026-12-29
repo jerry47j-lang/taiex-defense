@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-29T21:15:05.133Z",
+  "syncedAt": "2026-12-29T21:55:50.474Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-30 05:14",
+    "updatedTaipei": "2026-12-30 05:55",
     "priceDate": "2026-12-29",
     "chipsDate": "2026-12-29",
     "marginDate": "2026-12-29",
@@ -29,7 +29,7 @@
     "turnoverBn": 5452,
     "indicators": {
       "margin20dChange": -2.9,
-      "vix": 15.5,
+      "vix": 15.6,
       "ma60Bias": -8.4,
       "weeklyRsi": 44.8,
       "foreign20dRatio": -0.1,
@@ -43,9 +43,9 @@
       "putCallRatio": 44.2,
       "marginBalanceBn": 4185.2,
       "marginDailyChangeBn": 7.9,
-      "tsmcPrice": 2120,
-      "tsmcAdrPremium": 6.6,
-      "usdTwd": 32.99
+      "tsmcPrice": 2140,
+      "tsmcAdrPremium": 5.6,
+      "usdTwd": 32.98
     }
   },
   "bars": [
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 42329.54,
       "ma60Bias": -8.4,
-      "vix": 15.5
+      "vix": 15.6
     }
   ],
   "instruments": [
@@ -1425,11 +1425,11 @@
       "symbol": "2330",
       "name": "台積電",
       "category": "權值核心",
-      "price": 2120,
-      "changePct": 0,
+      "price": 2140,
+      "changePct": 0.94,
       "avgRebound60d": 18.9,
       "avgRebound120d": 31.2,
-      "yearPercentile": 34
+      "yearPercentile": 37
     },
     {
       "symbol": "EWT",
