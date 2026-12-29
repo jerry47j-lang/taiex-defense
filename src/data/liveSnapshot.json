@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-29T15:13:34.743Z",
+  "syncedAt": "2026-12-29T15:44:41.341Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2026-12-29 23:13",
+    "updatedTaipei": "2026-12-29 23:44",
     "priceDate": "2026-12-29",
     "chipsDate": "2026-12-29",
     "marginDate": "2026-12-29",
@@ -29,7 +29,7 @@
     "turnoverBn": 5452,
     "indicators": {
       "margin20dChange": -2.9,
-      "vix": 15.5,
+      "vix": 15.6,
       "ma60Bias": -8.4,
       "weeklyRsi": 44.8,
       "foreign20dRatio": -0.1,
@@ -44,8 +44,8 @@
       "marginBalanceBn": 4185.2,
       "marginDailyChangeBn": 7.9,
       "tsmcPrice": 2140,
-      "tsmcAdrPremium": 6.6,
-      "usdTwd": 33
+      "tsmcAdrPremium": 6.7,
+      "usdTwd": 32.99
     }
   },
   "bars": [
@@ -1367,7 +1367,7 @@
       "volume": 0,
       "ma60": 42329.54,
       "ma60Bias": -8.4,
-      "vix": 15.5
+      "vix": 15.6
     }
   ],
   "instruments": [
@@ -1435,8 +1435,8 @@
       "symbol": "EWT",
       "name": "iShares 台灣 (美股)",
       "category": "海外連動",
-      "price": 76.65,
-      "changePct": 1.01,
+      "price": 76.88,
+      "changePct": 1.32,
       "avgRebound60d": 16.4,
       "avgRebound120d": 25.2,
       "yearPercentile": 30
