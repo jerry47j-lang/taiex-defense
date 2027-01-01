@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2027-01-01T08:12:58.706Z",
+  "syncedAt": "2027-01-01T13:32:19.711Z",
   "session": {
     "status": "settled",
     "label": "盤後定案",
-    "updatedTaipei": "2027-01-01 16:12",
+    "updatedTaipei": "2027-01-01 21:32",
     "priceDate": "2026-12-31",
     "chipsDate": "2026-12-31",
     "marginDate": "2026-12-31",
@@ -1375,51 +1375,51 @@
       "symbol": "0050",
       "name": "元大台灣50",
       "category": "大盤 ETF",
-      "price": 91.5,
-      "changePct": 0.77,
+      "price": 90.9,
+      "changePct": -0.66,
       "avgRebound60d": 15.8,
       "avgRebound120d": 24.6,
-      "yearPercentile": 38
+      "yearPercentile": 37
     },
     {
       "symbol": "006208",
       "name": "富邦台50",
       "category": "大盤 ETF",
-      "price": 205.9,
-      "changePct": 0.78,
+      "price": 204.15,
+      "changePct": -0.85,
       "avgRebound60d": 16.1,
       "avgRebound120d": 25.1,
-      "yearPercentile": 37
+      "yearPercentile": 36
     },
     {
       "symbol": "00631L",
       "name": "元大台灣50正2",
       "category": "槓桿 / 反向",
-      "price": 24.69,
-      "changePct": 1.44,
+      "price": 24.22,
+      "changePct": -1.9,
       "avgRebound60d": 31.4,
       "avgRebound120d": 51.8,
-      "yearPercentile": 34
+      "yearPercentile": 31
     },
     {
       "symbol": "00675L",
       "name": "富邦臺灣加權正2",
       "category": "槓桿 / 反向",
-      "price": 206.6,
-      "changePct": 0.9,
+      "price": 203.55,
+      "changePct": -1.48,
       "avgRebound60d": 30.2,
       "avgRebound120d": 49.4,
-      "yearPercentile": 31
+      "yearPercentile": 29
     },
     {
       "symbol": "00632R",
       "name": "元大台灣50反1",
       "category": "槓桿 / 反向",
-      "price": 11.08,
-      "changePct": -0.36,
+      "price": 11.15,
+      "changePct": 0.63,
       "avgRebound60d": -12.6,
       "avgRebound120d": -18.2,
-      "yearPercentile": 51
+      "yearPercentile": 53
     },
     {
       "symbol": "2330",
